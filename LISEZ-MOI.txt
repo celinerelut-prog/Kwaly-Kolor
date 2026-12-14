@@ -1,17 +1,39 @@
-============================================================
-KWALY'KOLOR — ARCHIVE CORRIGÉE (44 DESSINS SVG)
-============================================================
+KWALY'KOLOR - MISE A JOUR
+=========================
 
-Ce qui a été corrigé dans cette version :
-- Application renommée Kwaly'Kolor avec charte dégradée complète.
-- Badge "SVG HD" retiré sur les vignettes.
-- Chargement fiabilisé du dessin dans l'atelier (avec sécurité de repli si un canevas est bloqué).
-- Espace inférieur ajouté dans l'atelier pour éviter le chevauchement avec le badge Netlify.
-- Dossier `dessins/` contenant les 44 fichiers `.svg` + `catalogue.json`.
+A DEPOSER DANS TON DEPOT GITHUB, A LA RACINE (a cote du dossier dessins/)
 
-COMMENT REMPLACER UN DOSSIER OU UN FICHIER SUR GITHUB :
-1. Décompresse ce fichier ZIP sur ton ordinateur ou téléphone.
-2. Sur ton dépôt GitHub :
-   - Pour remplacer un fichier unique (ex. `index.html`) : ouvre `index.html` sur GitHub, clique sur l'icône poubelle (ou « Delete this file »), puis clique sur « Add file → Upload files » et glisse le nouveau `index.html`, puis clique sur « Commit changes ».
-   - Pour remplacer tout le dossier `dessins/` : ouvre le dossier `dessins` sur GitHub, supprime les anciens fichiers ou supprime le dossier via la vue du dépôt, puis clique sur « Add file → Upload files » à la racine du dépôt et glisse le nouveau dossier `dessins/` complet, puis clique sur « Commit changes ».
-3. Netlify détectera automatiquement le nouveau commit GitHub et republiera ton site.
+  index.html                 -> REMPLACE l'ancien
+  manifest.json              -> REMPLACE l'ancien
+  netlify.toml               -> REMPLACE l'ancien (sans effet sur GitHub Pages)
+  sw.js                      -> NOUVEAU
+  icon-192.png               -> NOUVEAU
+  icon-512.png               -> NOUVEAU
+  icon-512-maskable.png      -> NOUVEAU
+  apple-touch-icon.png       -> NOUVEAU
+  dessins/catalogue.json     -> REMPLACE l'ancien
+
+Les 44 fichiers .svg ne changent pas : ne les touche pas.
+
+ATTENTION : la version en ligne affichait "Coloriages" alors que le zip que tu
+m'as envoye dit "Kwaly'Kolor". Ton depot GitHub est donc plus ancien que le zip.
+Verifie apres mise en ligne que les 44 dessins sont bien tous la.
+
+POUR L'INSTALLATION SUR MOBILE
+------------------------------
+Android / Chrome : une banniere "Installer Kwaly'Kolor" apparait en bas apres
+quelques secondes. Elle n'apparait qu'une fois le service worker actif : si tu
+ne la vois pas tout de suite, recharge la page une seconde fois.
+
+iPhone / iPad : Safari ne propose pas d'installation automatique. La banniere
+ouvre alors un mode d'emploi en trois etapes (Partager -> Sur l'ecran d'accueil
+-> Ajouter).
+
+Dans les deux cas, un bouton "Installer l'application" reste disponible en
+permanence dans l'onglet Ma Galerie.
+
+MISE A JOUR DU SITE PLUS TARD
+-----------------------------
+Le service worker met l'app en cache. Apres un nouveau deploiement, change le
+numero de version en haut de sw.js (kwaly-kolor-v1 -> v2) pour que les
+telephones deja installes recuperent la nouvelle version.

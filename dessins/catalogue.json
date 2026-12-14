@@ -2,18 +2,19 @@
   "appTitle": "Kwaly'Kolor",
   "categories": [
     "Tous",
-    "Portraits",
-    "Paysages",
-    "Fleurs",
-    "Mandalas",
+    "Portraits & Beauté",
+    "Familles & Enfants",
+    "Traditions & Culture",
+    "Paysages & Villages",
+    "Faune & Flore",
     "Plage & Lifestyle",
-    "Fonds Marins"
+    "Mandalas"
   ],
   "items": [
     {
       "id": "portrait-boucles-naturelles",
       "title": "Femme aux boucles naturelles",
-      "category": "Portraits",
+      "category": "Portraits & Beauté",
       "difficulty": "Facile",
       "file": "dessins/portrait-boucles-naturelles.svg",
       "tags": [
@@ -26,7 +27,7 @@
     {
       "id": "portrait-homme-moderne",
       "title": "Homme coupe dégradée & chemise ouverte",
-      "category": "Portraits",
+      "category": "Portraits & Beauté",
       "difficulty": "Facile",
       "file": "dessins/portrait-homme-moderne.svg",
       "tags": [
@@ -39,7 +40,7 @@
     {
       "id": "garcon-ballon-cocotiers",
       "title": "Petit garçon au ballon sur la plage",
-      "category": "Portraits",
+      "category": "Familles & Enfants",
       "difficulty": "Facile",
       "file": "dessins/garcon-ballon-cocotiers.svg",
       "tags": [
@@ -52,7 +53,7 @@
     {
       "id": "enfant-nattes-hibiscus",
       "title": "Petite fille aux nattes & hibiscus",
-      "category": "Portraits",
+      "category": "Familles & Enfants",
       "difficulty": "Facile",
       "file": "dessins/enfant-nattes-hibiscus.svg",
       "tags": [
@@ -65,7 +66,7 @@
     {
       "id": "maman-et-enfant",
       "title": "Maman & son enfant sous les tropiques",
-      "category": "Portraits",
+      "category": "Familles & Enfants",
       "difficulty": "Facile",
       "file": "dessins/maman-et-enfant.svg",
       "tags": [
@@ -78,7 +79,7 @@
     {
       "id": "enfant-et-chiot-varangue",
       "title": "Enfant & chiot sous la varangue",
-      "category": "Portraits",
+      "category": "Familles & Enfants",
       "difficulty": "Facile",
       "file": "dessins/enfant-et-chiot-varangue.svg",
       "tags": [
@@ -91,7 +92,7 @@
     {
       "id": "femme-urbaine-boucles",
       "title": "Look urbain & boucles naturelles",
-      "category": "Portraits",
+      "category": "Portraits & Beauté",
       "difficulty": "Moyen",
       "file": "dessins/femme-urbaine-boucles.svg",
       "tags": [
@@ -104,7 +105,7 @@
     {
       "id": "musicien-tambour-ka",
       "title": "Musicien aux locks jouant du tambour ka",
-      "category": "Portraits",
+      "category": "Traditions & Culture",
       "difficulty": "Moyen",
       "file": "dessins/musicien-tambour-ka.svg",
       "tags": [
@@ -119,7 +120,7 @@
     {
       "id": "couple-moderne-complice",
       "title": "Couple complice sous les tropiques",
-      "category": "Portraits",
+      "category": "Familles & Enfants",
       "difficulty": "Moyen",
       "file": "dessins/couple-moderne-complice.svg",
       "tags": [
@@ -133,7 +134,7 @@
     {
       "id": "femme-mare-tet",
       "title": "Jeune femme au turban maré tèt & créoles",
-      "category": "Portraits",
+      "category": "Traditions & Culture",
       "difficulty": "Moyen",
       "file": "dessins/femme-mare-tet.svg",
       "tags": [
@@ -146,7 +147,7 @@
     {
       "id": "homme-tresses-lunettes",
       "title": "Homme stylé aux tresses & lunettes",
-      "category": "Portraits",
+      "category": "Portraits & Beauté",
       "difficulty": "Expert",
       "file": "dessins/homme-tresses-lunettes.svg",
       "tags": [
@@ -160,7 +161,7 @@
     {
       "id": "portrait-tresses-matcha",
       "title": "Femme moderne aux tresses & Iced Matcha",
-      "category": "Portraits",
+      "category": "Plage & Lifestyle",
       "difficulty": "Expert",
       "file": "dessins/portrait-tresses-matcha.svg",
       "tags": [
@@ -173,7 +174,7 @@
     {
       "id": "femme-madras-tetech-guyane",
       "title": "Femme en tenue traditionnelle de Guyane",
-      "category": "Portraits",
+      "category": "Traditions & Culture",
       "difficulty": "Expert",
       "file": "dessins/femme-madras-tetech-guyane.svg",
       "tags": [
@@ -186,7 +187,7 @@
     {
       "id": "ainee-madras-bijoux-creoles",
       "title": "Portrait de l'Aînée au madras & bijoux créoles",
-      "category": "Portraits",
+      "category": "Traditions & Culture",
       "difficulty": "Expert",
       "file": "dessins/ainee-madras-bijoux-creoles.svg",
       "tags": [
@@ -200,7 +201,7 @@
     {
       "id": "femme-tresses-couronne-florale",
       "title": "Femme aux tresses & couronne florale",
-      "category": "Portraits",
+      "category": "Portraits & Beauté",
       "difficulty": "Expert",
       "file": "dessins/femme-tresses-couronne-florale.svg",
       "tags": [
@@ -213,7 +214,7 @@
     {
       "id": "joueur-flute-bambou-foret",
       "title": "Joueur de flûte de bambou & nature",
-      "category": "Portraits",
+      "category": "Traditions & Culture",
       "difficulty": "Expert",
       "file": "dessins/joueur-flute-bambou-foret.svg",
       "tags": [
@@ -227,7 +228,7 @@
     {
       "id": "famille-trois-generations",
       "title": "Famille sur 3 générations en tenues traditionnelles",
-      "category": "Portraits",
+      "category": "Familles & Enfants",
       "difficulty": "Expert",
       "file": "dessins/famille-trois-generations.svg",
       "tags": [
@@ -241,7 +242,7 @@
     {
       "id": "pirogue-crique-cocotiers",
       "title": "Pirogue au calme sur la crique",
-      "category": "Paysages",
+      "category": "Paysages & Villages",
       "difficulty": "Facile",
       "file": "dessins/pirogue-crique-cocotiers.svg",
       "tags": [
@@ -254,7 +255,7 @@
     {
       "id": "ilot-cocotiers-lagon",
       "title": "Îlot aux cocotiers & coquillages",
-      "category": "Paysages",
+      "category": "Paysages & Villages",
       "difficulty": "Facile",
       "file": "dessins/ilot-cocotiers-lagon.svg",
       "tags": [
@@ -267,7 +268,7 @@
     {
       "id": "course-yoles-rondes",
       "title": "Course de yoles rondes sur les vagues",
-      "category": "Paysages",
+      "category": "Paysages & Villages",
       "difficulty": "Moyen",
       "file": "dessins/course-yoles-rondes.svg",
       "tags": [
@@ -280,7 +281,7 @@
     {
       "id": "sentier-village-cotier",
       "title": "Case créole, bananiers & sentier fleuri",
-      "category": "Paysages",
+      "category": "Paysages & Villages",
       "difficulty": "Moyen",
       "file": "dessins/sentier-village-cotier.svg",
       "tags": [
@@ -293,7 +294,7 @@
     {
       "id": "baie-village-montagne-volcanique",
       "title": "Baie créole, barques de pêche & volcan",
-      "category": "Paysages",
+      "category": "Paysages & Villages",
       "difficulty": "Expert",
       "file": "dessins/baie-village-montagne-volcanique.svg",
       "tags": [
@@ -306,7 +307,7 @@
     {
       "id": "grand-marche-epices",
       "title": "Grand marché couvert aux épices & fruits",
-      "category": "Paysages",
+      "category": "Traditions & Culture",
       "difficulty": "Expert",
       "file": "dessins/grand-marche-epices.svg",
       "tags": [
@@ -319,7 +320,7 @@
     {
       "id": "cascade-foret-tropicale",
       "title": "Cascade & forêt tropicale luxuriante",
-      "category": "Paysages",
+      "category": "Paysages & Villages",
       "difficulty": "Expert",
       "file": "dessins/cascade-foret-tropicale.svg",
       "tags": [
@@ -332,7 +333,7 @@
     {
       "id": "colibri-fleur-hibiscus",
       "title": "Colibri & grande fleur d'hibiscus",
-      "category": "Fleurs",
+      "category": "Faune & Flore",
       "difficulty": "Facile",
       "file": "dessins/colibri-fleur-hibiscus.svg",
       "tags": [
@@ -344,7 +345,7 @@
     {
       "id": "oiseaux-paradis-frangipaniers",
       "title": "Bouquet oiseaux de paradis, balisiers & frangipaniers",
-      "category": "Fleurs",
+      "category": "Faune & Flore",
       "difficulty": "Moyen",
       "file": "dessins/oiseaux-paradis-frangipaniers.svg",
       "tags": [
@@ -357,7 +358,7 @@
     {
       "id": "panier-cacao-fruit-a-pain",
       "title": "Panier cacao, fruit à pain, mangues & bananes",
-      "category": "Fleurs",
+      "category": "Faune & Flore",
       "difficulty": "Moyen",
       "file": "dessins/panier-cacao-fruit-a-pain.svg",
       "tags": [
@@ -370,7 +371,7 @@
     {
       "id": "toucan-balisiers-guyane",
       "title": "Toucan de Guyane & fleurs de balisier",
-      "category": "Fleurs",
+      "category": "Faune & Flore",
       "difficulty": "Expert",
       "file": "dessins/toucan-balisiers-guyane.svg",
       "tags": [
@@ -383,7 +384,7 @@
     {
       "id": "jaguar-orchidees-guyane",
       "title": "Jaguar d'Amazonie & orchidées sauvages",
-      "category": "Fleurs",
+      "category": "Faune & Flore",
       "difficulty": "Expert",
       "file": "dessins/jaguar-orchidees-guyane.svg",
       "tags": [
@@ -510,7 +511,7 @@
     {
       "id": "vendeuse-sorbet-coco",
       "title": "La vendeuse de sorbet coco à la plage",
-      "category": "Plage & Lifestyle",
+      "category": "Traditions & Culture",
       "difficulty": "Moyen",
       "file": "dessins/vendeuse-sorbet-coco.svg",
       "tags": [
@@ -536,7 +537,7 @@
     {
       "id": "pique-nique-famille-plage",
       "title": "Grand pique-nique familial & marmites",
-      "category": "Plage & Lifestyle",
+      "category": "Familles & Enfants",
       "difficulty": "Expert",
       "file": "dessins/pique-nique-famille-plage.svg",
       "tags": [
@@ -550,7 +551,7 @@
     {
       "id": "crabe-coquillages-plage",
       "title": "Crabe, étoile de mer & coquillages",
-      "category": "Fonds Marins",
+      "category": "Faune & Flore",
       "difficulty": "Facile",
       "file": "dessins/crabe-coquillages-plage.svg",
       "tags": [
@@ -562,7 +563,7 @@
     {
       "id": "raie-leopard-coraux",
       "title": "Raie léopard & poissons de récif",
-      "category": "Fonds Marins",
+      "category": "Faune & Flore",
       "difficulty": "Moyen",
       "file": "dessins/raie-leopard-coraux.svg",
       "tags": [
@@ -574,7 +575,7 @@
     {
       "id": "grand-recif-tortues",
       "title": "Grand récif corallien & tortue marine",
-      "category": "Fonds Marins",
+      "category": "Faune & Flore",
       "difficulty": "Expert",
       "file": "dessins/grand-recif-tortues.svg",
       "tags": [

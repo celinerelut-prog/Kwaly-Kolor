@@ -1,8 +1,16 @@
 {
   "name": "Kwaly'Kolor",
   "short_name": "Kwaly'Kolor",
+  "description": "Coloriage vectoriel HD aux couleurs de la Caraïbe et de la Guyane.",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#EA217D",
-  "theme_color": "#EA217D"
+  "orientation": "portrait",
+  "background_color": "#ea217d",
+  "theme_color": "#ea217d",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
 }
