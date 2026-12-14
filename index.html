@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Coloriages</title>
+  <title>Kwaly'Kolor</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -39,11 +39,11 @@
     .app-bg {
       position: fixed; inset: 0; z-index: -1;
       background:
-        radial-gradient(circle at 8% 92%, #d9fb38 0%, rgba(217,251,56,0.75) 24%, transparent 56%),
-        radial-gradient(circle at 12% 10%, #ff7b1c 0%, rgba(255,123,28,0.85) 28%, transparent 60%),
-        radial-gradient(circle at 88% 12%, #7b2cbf 0%, rgba(123,44,191,0.85) 32%, transparent 65%),
-        radial-gradient(circle at 82% 65%, #ec1e79 0%, #ff512f 75%);
-      background-color: #ec1e79;
+        radial-gradient(circle at 10% 92%, #d6fa36 0%, rgba(214,250,54,0.82) 22%, transparent 52%),
+        radial-gradient(circle at 12% 12%, #f46a4a 0%, rgba(244,106,74,0.88) 28%, transparent 58%),
+        radial-gradient(circle at 88% 14%, #8228e0 0%, rgba(130,40,224,0.88) 32%, transparent 62%),
+        linear-gradient(125deg, #f3684a 0%, #ea217d 52%, #8829e2 100%);
+      background-color: #ea217d;
     }
 
     .app-shell {
@@ -273,10 +273,10 @@
       position: fixed; inset: 0; z-index: 50;
       display: none; flex-direction: column;
       background:
-        radial-gradient(circle at 8% 92%, #d9fb38 0%, rgba(217,251,56,0.78) 24%, transparent 56%),
-        radial-gradient(circle at 12% 10%, #ff7b1c 0%, rgba(255,123,28,0.88) 28%, transparent 60%),
-        radial-gradient(circle at 88% 12%, #7b2cbf 0%, rgba(123,44,191,0.88) 32%, transparent 65%),
-        radial-gradient(circle at 82% 65%, #ec1e79 0%, #ff512f 75%);
+        radial-gradient(circle at 10% 92%, #d6fa36 0%, rgba(214,250,54,0.82) 22%, transparent 52%),
+        radial-gradient(circle at 12% 12%, #f46a4a 0%, rgba(244,106,74,0.88) 28%, transparent 58%),
+        radial-gradient(circle at 88% 14%, #8228e0 0%, rgba(130,40,224,0.88) 32%, transparent 62%),
+        linear-gradient(125deg, #f3684a 0%, #ea217d 52%, #8829e2 100%);
     }
     .studio-overlay.open { display: flex; }
 
@@ -336,10 +336,10 @@
       position: absolute; top: 0; left: 0;
       width: 100%; height: 100%; display: block;
     }
-    #lineCanvas { pointer-events: none; }
-    /* Vector SVG overlay with multiply blend so 1200% zoom remains 100% vector crisp! */
+    #lineCanvas { pointer-events: none; z-index: 2; }
+    #colorCanvas { z-index: 1; }
     #vectorSvgOverlay {
-      position: absolute; top: 0; left: 0;
+      position: absolute; top: 0; left: 0; z-index: 3;
       width: 100%; height: 100%; display: none;
       pointer-events: none; mix-blend-mode: multiply;
     }
@@ -357,7 +357,7 @@
       background: rgba(255, 248, 250, 0.95);
       backdrop-filter: blur(22px);
       border-radius: 26px 26px 0 0;
-      padding: 6px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+      padding: 6px 14px calc(44px + env(safe-area-inset-bottom, 0px));
       box-shadow: 0 -10px 30px rgba(65, 10, 58, 0.18);
       flex-shrink: 0; position: relative; z-index: 15;
     }
@@ -465,7 +465,7 @@
   <div class="app-shell">
     <section id="viewCatalogue" class="view active">
       <header class="top-header">
-        <h1 id="appMainTitle" class="app-title">Coloriages</h1>
+        <h1 id="appMainTitle" class="app-title">Kwaly'Kolor</h1>
         <button id="favFilterBtn" class="fav-filter-btn" type="button"><span>♥</span> Favoris</button>
       </header>
 
@@ -866,13 +866,11 @@
         const card = document.createElement('article');
         card.className = 'drawing-card';
         const isFav = favoritesSet.has(item.id);
-        const isSvg = item.file.toLowerCase().endsWith('.svg');
         const dotClass = item.difficulty === 'Facile' ? 'easy' : (item.difficulty === 'Moyen' ? 'med' : 'exp');
 
         card.innerHTML = `
           <div class="card-thumb-wrap">
             <img src="${item.file}" alt="${item.title}" loading="lazy" />
-            ${isSvg ? '<span class="svg-tag">SVG HD</span>' : ''}
             <button class="card-fav-btn ${isFav ? 'liked' : ''}" type="button">${isFav ? '♥' : '♡'}</button>
           </div>
           <div class="card-title">${item.title}</div>
@@ -891,8 +889,9 @@
           localStorage.setItem('coloriage_favs', JSON.stringify([...favoritesSet]));
           renderCatalogue();
         };
-        card.querySelector('.card-thumb-wrap').onclick = () => requestOpenDrawing(item);
-        card.querySelector('.colorier-btn').onclick = () => requestOpenDrawing(item);
+        card.querySelector('.card-thumb-wrap').onclick = (e) => { e.stopPropagation(); requestOpenDrawing(item); };
+        card.querySelector('.colorier-btn').onclick = (e) => { e.stopPropagation(); requestOpenDrawing(item); };
+        card.onclick = () => requestOpenDrawing(item);
         grid.appendChild(card);
       });
     }
@@ -1009,9 +1008,8 @@
     function loadImage(src) {
       return new Promise((resolve, reject) => {
         const img = new Image();
-        img.crossOrigin = 'anonymous';
         img.onload = () => resolve(img);
-        img.onerror = reject;
+        img.onerror = (err) => reject(err);
         img.src = src;
       });
     }
@@ -1022,7 +1020,13 @@
       document.getElementById('studioDrawingSubtitle').textContent = `${drawingItem.category} • Niveau ${drawingItem.difficulty}`;
       document.getElementById('studioOverlay').classList.add('open');
 
-      const img = await loadImage(drawingItem.file);
+      let img;
+      try {
+        img = await loadImage(drawingItem.file);
+      } catch (err) {
+        showToast("Impossible de charger ce fichier dessin, réessaie.");
+        return;
+      }
       const isSvg = drawingItem.file.toLowerCase().endsWith('.svg');
       const maxDim = 1500;
       const natW = img.naturalWidth || 1400;
@@ -1046,35 +1050,41 @@
 
       lineCtx.clearRect(0, 0, canvasW, canvasH);
       lineCtx.drawImage(img, 0, 0, canvasW, canvasH);
-      const imgData = lineCtx.getImageData(0, 0, canvasW, canvasH);
-      const d = imgData.data;
-      inkMask = new Uint8Array(canvasW * canvasH);
-
-      for (let i = 0, p = 0; i < d.length; i += 4, p++) {
-        const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-        if (lum < 175) {
-          const alpha = Math.min(255, Math.round((245 - lum) * 1.45));
-          d[i] = 16; d[i + 1] = 12; d[i + 2] = 22; d[i + 3] = alpha;
-          if (lum < 165) inkMask[p] = 1;
-        } else {
-          d[i + 3] = 0;
-        }
+      let imgData = null;
+      try {
+        imgData = lineCtx.getImageData(0, 0, canvasW, canvasH);
+      } catch (secErr) {
+        imgData = null;
       }
-      const dilated = new Uint8Array(inkMask);
-      for (let y = 1; y < canvasH - 1; y++) {
-        const row = y * canvasW;
-        for (let x = 1; x < canvasW - 1; x++) {
-          if (inkMask[row + x]) {
-            dilated[row + x - 1] = 1; dilated[row + x + 1] = 1;
-            dilated[row - canvasW + x] = 1; dilated[row + canvasW + x] = 1;
+      inkMask = new Uint8Array(canvasW * canvasH);
+      if (imgData) {
+        const d = imgData.data;
+        for (let i = 0, p = 0; i < d.length; i += 4, p++) {
+          const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+          if (lum < 175) {
+            const alpha = Math.min(255, Math.round((245 - lum) * 1.45));
+            d[i] = 16; d[i + 1] = 12; d[i + 2] = 22; d[i + 3] = alpha;
+            if (lum < 165) inkMask[p] = 1;
+          } else {
+            d[i + 3] = 0;
           }
         }
+        const dilated = new Uint8Array(inkMask);
+        for (let y = 1; y < canvasH - 1; y++) {
+          const row = y * canvasW;
+          for (let x = 1; x < canvasW - 1; x++) {
+            if (inkMask[row + x]) {
+              dilated[row + x - 1] = 1; dilated[row + x + 1] = 1;
+              dilated[row - canvasW + x] = 1; dilated[row + canvasW + x] = 1;
+            }
+          }
+        }
+        inkMask = dilated;
+        lineCtx.putImageData(imgData, 0, 0);
       }
-      inkMask = dilated;
-      lineCtx.putImageData(imgData, 0, 0);
 
       // For true .svg files, display the live vector overlay (infinite sharpness at 1200% zoom!)
-      if (isSvg) {
+      if (isSvg && imgData) {
         vectorSvgOverlay.src = drawingItem.file;
         vectorSvgOverlay.style.display = 'block';
         lineCanvas.style.opacity = '0';

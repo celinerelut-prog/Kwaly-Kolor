@@ -1,17 +1,17 @@
 ============================================================
-APPLICATION COMPLÈTE (34 DESSINS EN SVG VECTORIEL)
-PRÊTE POUR GITHUB & NETLIFY
+KWALY'KOLOR — ARCHIVE CORRIGÉE (44 DESSINS SVG)
 ============================================================
 
-Contenu du dossier :
-├── index.html          -> Application complète (Catalogue trié par catégorie & niveau, Studio 22 médiums, Roulette slide-up 7 palettes + roue libre, Ma Galerie 3 brouillons + illimité, Convertisseur Photo -> Dessin)
-├── manifest.json       -> Configuration PWA mobile & tablette
-├── netlify.toml        -> Configuration automatique pour Netlify
-└── dessins/
-    ├── catalogue.json  -> Les 34 dessins classés en 6 catégories (Portraits, Paysages, Fleurs, Mandalas, Plage & Lifestyle, Fonds Marins) et 3 niveaux (Facile, Moyen, Expert)
-    └── 34 fichiers .svg vectoriels purs (netteté infinie jusqu'à 1200 % de zoom)
+Ce qui a été corrigé dans cette version :
+- Application renommée Kwaly'Kolor avec charte dégradée complète.
+- Badge "SVG HD" retiré sur les vignettes.
+- Chargement fiabilisé du dessin dans l'atelier (avec sécurité de repli si un canevas est bloqué).
+- Espace inférieur ajouté dans l'atelier pour éviter le chevauchement avec le badge Netlify.
+- Dossier `dessins/` contenant les 44 fichiers `.svg` + `catalogue.json`.
 
-DÉPLOIEMENT SI GITHUB ET NETLIFY SONT CONNECTÉS :
-1. Décompressez cette archive et poussez les fichiers (index.html, manifest.json, netlify.toml et le dossier dessins/) dans votre dépôt GitHub.
-2. Dans Netlify : "Add new site" -> "Import an existing project" -> choisissez votre dépôt GitHub (laissez Build command vide et Publish directory sur "." ou vide).
-3. Chaque future modification ou nouveau dessin poussé sur GitHub mettra automatiquement à jour votre site Netlify !
+COMMENT REMPLACER UN DOSSIER OU UN FICHIER SUR GITHUB :
+1. Décompresse ce fichier ZIP sur ton ordinateur ou téléphone.
+2. Sur ton dépôt GitHub :
+   - Pour remplacer un fichier unique (ex. `index.html`) : ouvre `index.html` sur GitHub, clique sur l'icône poubelle (ou « Delete this file »), puis clique sur « Add file → Upload files » et glisse le nouveau `index.html`, puis clique sur « Commit changes ».
+   - Pour remplacer tout le dossier `dessins/` : ouvre le dossier `dessins` sur GitHub, supprime les anciens fichiers ou supprime le dossier via la vue du dépôt, puis clique sur « Add file → Upload files » à la racine du dépôt et glisse le nouveau dossier `dessins/` complet, puis clique sur « Commit changes ».
+3. Netlify détectera automatiquement le nouveau commit GitHub et republiera ton site.

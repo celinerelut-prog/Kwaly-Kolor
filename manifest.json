@@ -1,8 +1,8 @@
 {
-  "name": "Coloriages",
-  "short_name": "Coloriages",
+  "name": "Kwaly'Kolor",
+  "short_name": "Kwaly'Kolor",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#EC1E79",
-  "theme_color": "#EC1E79"
+  "background_color": "#EA217D",
+  "theme_color": "#EA217D"
 }

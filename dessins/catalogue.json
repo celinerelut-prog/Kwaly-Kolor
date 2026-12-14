@@ -1,5 +1,5 @@
 {
-  "appTitle": "Coloriages",
+  "appTitle": "Kwaly'Kolor",
   "categories": [
     "Tous",
     "Portraits",
@@ -59,6 +59,32 @@
         "fille",
         "enfant",
         "nattes",
+        "hibiscus"
+      ]
+    },
+    {
+      "id": "maman-et-enfant",
+      "title": "Maman & son enfant sous les tropiques",
+      "category": "Portraits",
+      "difficulty": "Facile",
+      "file": "dessins/maman-et-enfant.svg",
+      "tags": [
+        "maman",
+        "enfant",
+        "famille",
+        "boucles"
+      ]
+    },
+    {
+      "id": "enfant-et-chiot-varangue",
+      "title": "Enfant & chiot sous la varangue",
+      "category": "Portraits",
+      "difficulty": "Facile",
+      "file": "dessins/enfant-et-chiot-varangue.svg",
+      "tags": [
+        "enfant",
+        "chiot",
+        "varangue",
         "hibiscus"
       ]
     },
@@ -158,6 +184,61 @@
       ]
     },
     {
+      "id": "ainee-madras-bijoux-creoles",
+      "title": "Portrait de l'Aînée au madras & bijoux créoles",
+      "category": "Portraits",
+      "difficulty": "Expert",
+      "file": "dessins/ainee-madras-bijoux-creoles.svg",
+      "tags": [
+        "aînée",
+        "madras",
+        "bijoux",
+        "créoles",
+        "dentelle"
+      ]
+    },
+    {
+      "id": "femme-tresses-couronne-florale",
+      "title": "Femme aux tresses & couronne florale",
+      "category": "Portraits",
+      "difficulty": "Expert",
+      "file": "dessins/femme-tresses-couronne-florale.svg",
+      "tags": [
+        "femme",
+        "tresses",
+        "couronne",
+        "fleurs"
+      ]
+    },
+    {
+      "id": "joueur-flute-bambou-foret",
+      "title": "Joueur de flûte de bambou & nature",
+      "category": "Portraits",
+      "difficulty": "Expert",
+      "file": "dessins/joueur-flute-bambou-foret.svg",
+      "tags": [
+        "homme",
+        "masculin",
+        "flûte",
+        "bambou",
+        "forêt"
+      ]
+    },
+    {
+      "id": "famille-trois-generations",
+      "title": "Famille sur 3 générations en tenues traditionnelles",
+      "category": "Portraits",
+      "difficulty": "Expert",
+      "file": "dessins/famille-trois-generations.svg",
+      "tags": [
+        "famille",
+        "générations",
+        "madras",
+        "hommes",
+        "enfants"
+      ]
+    },
+    {
       "id": "pirogue-crique-cocotiers",
       "title": "Pirogue au calme sur la crique",
       "category": "Paysages",
@@ -168,6 +249,19 @@
         "crique",
         "rivière",
         "cocotiers"
+      ]
+    },
+    {
+      "id": "ilot-cocotiers-lagon",
+      "title": "Îlot aux cocotiers & coquillages",
+      "category": "Paysages",
+      "difficulty": "Facile",
+      "file": "dessins/ilot-cocotiers-lagon.svg",
+      "tags": [
+        "îlot",
+        "cocotiers",
+        "lagon",
+        "coquillages"
       ]
     },
     {
@@ -220,6 +314,19 @@
         "épices",
         "paniers",
         "vie locale"
+      ]
+    },
+    {
+      "id": "cascade-foret-tropicale",
+      "title": "Cascade & forêt tropicale luxuriante",
+      "category": "Paysages",
+      "difficulty": "Expert",
+      "file": "dessins/cascade-foret-tropicale.svg",
+      "tags": [
+        "cascade",
+        "forêt",
+        "fougères",
+        "orchidées"
       ]
     },
     {
@@ -361,6 +468,19 @@
       ]
     },
     {
+      "id": "mandala-case-creole-dentelle",
+      "title": "Mandala Silhouette Case Créole & Dentelle",
+      "category": "Mandalas",
+      "difficulty": "Expert",
+      "file": "dessins/mandala-case-creole-dentelle.svg",
+      "tags": [
+        "mandala",
+        "case créole",
+        "dentelle",
+        "architecture"
+      ]
+    },
+    {
       "id": "plage-farniente-pov",
       "title": "Farniente au soleil (POV sur serviette)",
       "category": "Plage & Lifestyle",
@@ -398,6 +518,19 @@
         "coco",
         "plage",
         "tradition"
+      ]
+    },
+    {
+      "id": "etudiante-terrasse-tropicale",
+      "title": "Étudiante sur la terrasse tropicale",
+      "category": "Plage & Lifestyle",
+      "difficulty": "Moyen",
+      "file": "dessins/etudiante-terrasse-tropicale.svg",
+      "tags": [
+        "étudiante",
+        "terrasse",
+        "tresses",
+        "lifestyle"
       ]
     },
     {
