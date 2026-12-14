@@ -11,13 +11,15 @@ A DEPOSER DANS TON DEPOT GITHUB, A LA RACINE (a cote du dossier dessins/)
   icon-512.png               -> NOUVEAU
   icon-512-maskable.png      -> NOUVEAU
   apple-touch-icon.png       -> NOUVEAU
-  dessins/catalogue.json     -> REMPLACE l'ancien
+  gestion-catalogue.html     -> NOUVEAU (ton outil d'ajout de dessins)
+  dessins/catalogue.json     -> REMPLACE l'ancien (45 dessins, niveaux revus)
+  dessins/plage-voiliers-promenade.svg -> NOUVEAU dessin
 
-Les 44 fichiers .svg ne changent pas : ne les touche pas.
+Les 44 autres fichiers .svg ne changent pas : ne les touche pas.
 
 ATTENTION : la version en ligne affichait "Coloriages" alors que le zip que tu
 m'as envoye dit "Kwaly'Kolor". Ton depot GitHub est donc plus ancien que le zip.
-Verifie apres mise en ligne que les 44 dessins sont bien tous la.
+Verifie apres mise en ligne que les 45 dessins sont bien tous la.
 
 POUR L'INSTALLATION SUR MOBILE
 ------------------------------
@@ -32,8 +34,34 @@ ouvre alors un mode d'emploi en trois etapes (Partager -> Sur l'ecran d'accueil
 Dans les deux cas, un bouton "Installer l'application" reste disponible en
 permanence dans l'onglet Ma Galerie.
 
+AJOUTER DES DESSINS PLUS TARD
+-----------------------------
+Tu n'as jamais a reecrire catalogue.json a la main. Ouvre la page
+gestion-catalogue.html (en ligne, ou par double-clic depuis ton disque).
+
+  1. Le catalogue actuel se charge tout seul si tu l'ouvres depuis le site.
+     Sinon, clique sur "Ouvrir un catalogue.json" et choisis le fichier.
+  2. Glisse tes nouveaux .svg dans la zone pointillee. Le titre et
+     l'identifiant sont deduits du nom du fichier.
+  3. Choisis la categorie et le niveau de chaque dessin, ajoute des
+     mots-cles si tu veux (ils servent a la recherche dans l'app).
+  4. Clique sur "Telecharger catalogue.json".
+  5. Dans ton depot GitHub : remplace dessins/catalogue.json par le fichier
+     telecharge, et depose les nouveaux .svg a cote des 45 autres.
+
+Nomme tes fichiers en minuscules sans accents ni espaces
+(tortue-luth-plage.svg, pas "Tortue Luth Plage.svg"). L'outil te le
+signale en rouge si ce n'est pas le cas.
+
+Tu peux aussi creer de nouvelles categories depuis cette page. L'outil
+refuse d'exporter si un titre manque ou si un identifiant est en double.
+
 MISE A JOUR DU SITE PLUS TARD
 -----------------------------
 Le service worker met l'app en cache. Apres un nouveau deploiement, change le
-numero de version en haut de sw.js (kwaly-kolor-v1 -> v2) pour que les
+numero de version en haut de sw.js (ici kwaly-kolor-v3 -> v4) pour que les
 telephones deja installes recuperent la nouvelle version.
+
+Si tu avais deja deploye une version precedente, ferme completement l'onglet
+puis rouvre le site. Le service worker de cette livraison est en v3, il
+remplacera tout seul le cache des versions precedentes.

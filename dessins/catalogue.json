@@ -54,7 +54,7 @@
       "id": "enfant-nattes-hibiscus",
       "title": "Petite fille aux nattes & hibiscus",
       "category": "Familles & Enfants",
-      "difficulty": "Facile",
+      "difficulty": "Moyen",
       "file": "dessins/enfant-nattes-hibiscus.svg",
       "tags": [
         "fille",
@@ -67,7 +67,7 @@
       "id": "maman-et-enfant",
       "title": "Maman & son enfant sous les tropiques",
       "category": "Familles & Enfants",
-      "difficulty": "Facile",
+      "difficulty": "Moyen",
       "file": "dessins/maman-et-enfant.svg",
       "tags": [
         "maman",
@@ -80,7 +80,7 @@
       "id": "enfant-et-chiot-varangue",
       "title": "Enfant & chiot sous la varangue",
       "category": "Familles & Enfants",
-      "difficulty": "Facile",
+      "difficulty": "Expert",
       "file": "dessins/enfant-et-chiot-varangue.svg",
       "tags": [
         "enfant",
@@ -93,7 +93,7 @@
       "id": "femme-urbaine-boucles",
       "title": "Look urbain & boucles naturelles",
       "category": "Portraits & Beauté",
-      "difficulty": "Moyen",
+      "difficulty": "Facile",
       "file": "dessins/femme-urbaine-boucles.svg",
       "tags": [
         "femme",
@@ -148,7 +148,7 @@
       "id": "homme-tresses-lunettes",
       "title": "Homme stylé aux tresses & lunettes",
       "category": "Portraits & Beauté",
-      "difficulty": "Expert",
+      "difficulty": "Facile",
       "file": "dessins/homme-tresses-lunettes.svg",
       "tags": [
         "homme",
@@ -162,7 +162,7 @@
       "id": "portrait-tresses-matcha",
       "title": "Femme moderne aux tresses & Iced Matcha",
       "category": "Plage & Lifestyle",
-      "difficulty": "Expert",
+      "difficulty": "Facile",
       "file": "dessins/portrait-tresses-matcha.svg",
       "tags": [
         "femme",
@@ -229,7 +229,7 @@
       "id": "famille-trois-generations",
       "title": "Famille sur 3 générations en tenues traditionnelles",
       "category": "Familles & Enfants",
-      "difficulty": "Expert",
+      "difficulty": "Moyen",
       "file": "dessins/famille-trois-generations.svg",
       "tags": [
         "famille",
@@ -243,7 +243,7 @@
       "id": "pirogue-crique-cocotiers",
       "title": "Pirogue au calme sur la crique",
       "category": "Paysages & Villages",
-      "difficulty": "Facile",
+      "difficulty": "Moyen",
       "file": "dessins/pirogue-crique-cocotiers.svg",
       "tags": [
         "pirogue",
@@ -282,7 +282,7 @@
       "id": "sentier-village-cotier",
       "title": "Case créole, bananiers & sentier fleuri",
       "category": "Paysages & Villages",
-      "difficulty": "Moyen",
+      "difficulty": "Expert",
       "file": "dessins/sentier-village-cotier.svg",
       "tags": [
         "case créole",
@@ -295,7 +295,7 @@
       "id": "baie-village-montagne-volcanique",
       "title": "Baie créole, barques de pêche & volcan",
       "category": "Paysages & Villages",
-      "difficulty": "Expert",
+      "difficulty": "Moyen",
       "file": "dessins/baie-village-montagne-volcanique.svg",
       "tags": [
         "baie",
@@ -346,7 +346,7 @@
       "id": "oiseaux-paradis-frangipaniers",
       "title": "Bouquet oiseaux de paradis, balisiers & frangipaniers",
       "category": "Faune & Flore",
-      "difficulty": "Moyen",
+      "difficulty": "Expert",
       "file": "dessins/oiseaux-paradis-frangipaniers.svg",
       "tags": [
         "fleurs",
@@ -372,7 +372,7 @@
       "id": "toucan-balisiers-guyane",
       "title": "Toucan de Guyane & fleurs de balisier",
       "category": "Faune & Flore",
-      "difficulty": "Expert",
+      "difficulty": "Moyen",
       "file": "dessins/toucan-balisiers-guyane.svg",
       "tags": [
         "toucan",
@@ -385,7 +385,7 @@
       "id": "jaguar-orchidees-guyane",
       "title": "Jaguar d'Amazonie & orchidées sauvages",
       "category": "Faune & Flore",
-      "difficulty": "Expert",
+      "difficulty": "Moyen",
       "file": "dessins/jaguar-orchidees-guyane.svg",
       "tags": [
         "jaguar",
@@ -398,7 +398,7 @@
       "id": "mandala-hibiscus",
       "title": "Mandala Silhouette Hibiscus",
       "category": "Mandalas",
-      "difficulty": "Facile",
+      "difficulty": "Moyen",
       "file": "dessins/mandala-hibiscus.svg",
       "tags": [
         "mandala",
@@ -410,7 +410,7 @@
       "id": "mandala-coquillage-lambi",
       "title": "Mandala Silhouette Coquillage Lambi",
       "category": "Mandalas",
-      "difficulty": "Facile",
+      "difficulty": "Moyen",
       "file": "dessins/mandala-coquillage-lambi.svg",
       "tags": [
         "mandala",
@@ -485,7 +485,7 @@
       "id": "plage-farniente-pov",
       "title": "Farniente au soleil (POV sur serviette)",
       "category": "Plage & Lifestyle",
-      "difficulty": "Facile",
+      "difficulty": "Moyen",
       "file": "dessins/plage-farniente-pov.svg",
       "tags": [
         "plage",
@@ -499,7 +499,7 @@
       "id": "mug-stanley-iced-matcha",
       "title": "Mug Stanley & Iced Matcha",
       "category": "Plage & Lifestyle",
-      "difficulty": "Moyen",
+      "difficulty": "Facile",
       "file": "dessins/mug-stanley-iced-matcha.svg",
       "tags": [
         "stanley",
@@ -525,7 +525,7 @@
       "id": "etudiante-terrasse-tropicale",
       "title": "Étudiante sur la terrasse tropicale",
       "category": "Plage & Lifestyle",
-      "difficulty": "Moyen",
+      "difficulty": "Expert",
       "file": "dessins/etudiante-terrasse-tropicale.svg",
       "tags": [
         "étudiante",
@@ -538,7 +538,7 @@
       "id": "pique-nique-famille-plage",
       "title": "Grand pique-nique familial & marmites",
       "category": "Familles & Enfants",
-      "difficulty": "Expert",
+      "difficulty": "Moyen",
       "file": "dessins/pique-nique-famille-plage.svg",
       "tags": [
         "famille",
@@ -576,13 +576,28 @@
       "id": "grand-recif-tortues",
       "title": "Grand récif corallien & tortue marine",
       "category": "Faune & Flore",
-      "difficulty": "Expert",
+      "difficulty": "Moyen",
       "file": "dessins/grand-recif-tortues.svg",
       "tags": [
         "récif",
         "corail",
         "tortue",
         "anémones"
+      ]
+    },
+    {
+      "id": "plage-voiliers-promenade",
+      "title": "Promenade face aux voiliers",
+      "category": "Plage & Lifestyle",
+      "difficulty": "Moyen",
+      "file": "dessins/plage-voiliers-promenade.svg",
+      "tags": [
+        "plage",
+        "voiliers",
+        "mer",
+        "tongs",
+        "lunettes",
+        "promenade"
       ]
     }
   ]

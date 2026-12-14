@@ -1,6 +1,6 @@
 /* Kwaly'Kolor — service worker
    Rend l'app installable (critère Chrome) et utilisable hors connexion. */
-const VERSION = 'kwaly-kolor-v1';
+const VERSION = 'kwaly-kolor-v3';
 const SHELL   = VERSION + '-shell';
 const DRAWINGS= VERSION + '-dessins';
 
@@ -43,6 +43,16 @@ self.addEventListener('fetch', e => {
       fetch(req)
         .then(r => { const cp = r.clone(); caches.open(SHELL).then(c => c.put('./index.html', cp)); return r; })
         .catch(() => caches.match('./index.html').then(r => r || caches.match('./')))
+    );
+    return;
+  }
+
+  /* le catalogue : réseau d'abord, pour qu'un dessin ajouté apparaisse tout de suite */
+  if (url.origin === location.origin && url.pathname.endsWith('/catalogue.json')) {
+    e.respondWith(
+      fetch(req, { cache: 'no-store' })
+        .then(r => { if (r && r.ok) { const cp = r.clone(); caches.open(SHELL).then(c => c.put(req, cp)); } return r; })
+        .catch(() => caches.match(req))
     );
     return;
   }

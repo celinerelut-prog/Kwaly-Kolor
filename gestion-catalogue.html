@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kwaly'Kolor — Gestion du catalogue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{--grad:linear-gradient(135deg,#9d28d8 0%,#ec1e79 52%,#ff7f1e 100%);--dark:#1d1427;--muted:#7a6a86;--line:rgba(0,0,0,.1)}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--dark);
+  background:radial-gradient(circle at 10% 10%,#f4713f 0%,transparent 48%),
+             radial-gradient(circle at 92% 8%,#8228e0 0%,transparent 52%),
+             radial-gradient(circle at 6% 94%,#d6fa36 0%,transparent 44%),
+             linear-gradient(135deg,#f3684a,#ea217d 50%,#8829e2);
+  background-attachment:fixed;min-height:100vh;padding:20px 16px 60px}
+.wrap{max-width:1040px;margin:0 auto}
+h1{color:#fff;font-size:clamp(1.5rem,4vw,2rem);margin:0 0 4px;text-shadow:0 2px 14px rgba(80,10,70,.3)}
+.sub{color:rgba(255,255,255,.92);font-size:.9rem;margin:0 0 20px;font-weight:600}
+.card{background:rgba(255,252,248,.95);border:1px solid rgba(255,255,255,.7);border-radius:22px;
+  padding:18px;margin-bottom:16px;box-shadow:0 12px 34px rgba(70,10,60,.2)}
+.card h2{margin:0 0 4px;font-size:1.05rem}
+.card p.hint{margin:0 0 14px;font-size:.84rem;color:var(--muted);line-height:1.5}
+.btn{border:none;border-radius:999px;background:var(--grad);color:#fff;font-family:inherit;
+  font-weight:700;font-size:.86rem;padding:11px 18px;cursor:pointer;box-shadow:0 6px 16px rgba(236,30,121,.32)}
+.btn:active{transform:scale(.95)}
+.btn.sec{background:#fff;color:var(--dark);border:1px solid #d6cfdd;box-shadow:none}
+.btn.danger{background:#fee2e2;color:#dc2626;box-shadow:none}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.drop{border:2px dashed rgba(236,30,121,.45);border-radius:18px;padding:26px 16px;text-align:center;
+  background:rgba(255,255,255,.6);cursor:pointer;transition:background .2s,border-color .2s}
+.drop.over{background:rgba(236,30,121,.08);border-color:#ec1e79}
+.drop b{display:block;font-size:.95rem;margin-bottom:4px}
+.drop span{font-size:.82rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.84rem}
+th{text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);
+  padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:7px 6px;border-bottom:1px solid rgba(0,0,0,.05);vertical-align:middle}
+tr.neuf td{background:rgba(214,250,54,.16)}
+input,select{font-family:inherit;font-size:.84rem;padding:8px 10px;border:1px solid #d6cfdd;
+  border-radius:10px;background:#fff;color:var(--dark);width:100%;min-width:0}
+input:focus,select:focus{outline:2px solid rgba(236,30,121,.4);border-color:#ec1e79}
+.thumb{width:46px;height:46px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:9px}
+.thumb.vide{display:flex;align-items:center;justify-content:center;font-size:.6rem;color:#bbb;text-align:center}
+.cell-file{font-size:.72rem;color:var(--muted);word-break:break-all;max-width:180px}
+.cell-file .warn{display:block;margin-top:3px;color:#c2410c;font-weight:700;font-size:.68rem}
+.badge{display:inline-block;font-size:.7rem;font-weight:800;padding:3px 9px;border-radius:999px;background:#eee}
+.alert{border-radius:14px;padding:11px 14px;font-size:.84rem;font-weight:600;margin-bottom:12px}
+.alert.err{background:#fee2e2;color:#991b1b}
+.alert.ok{background:#dcfce7;color:#166534}
+.scroll{overflow-x:auto}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:7px 12px;font-size:.78rem;font-weight:700}
+.stat b{color:#ec1e79}
+.sticky{position:sticky;bottom:0;background:rgba(255,252,248,.97);border-top:1px solid var(--line);
+  margin:14px -18px -18px;padding:14px 18px;border-radius:0 0 22px 22px}
+code{background:rgba(0,0,0,.06);padding:2px 6px;border-radius:6px;font-size:.8em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Gestion du catalogue</h1>
+  <p class="sub">Ajoute tes dessins sans jamais toucher au JSON. Rien ne part sur Internet, tout se passe dans ton navigateur.</p>
+
+  <div class="card">
+    <h2>1. Charger le catalogue actuel</h2>
+    <p class="hint">Si tu ouvres cette page depuis le site, le catalogue se charge tout seul. Sinon, sélectionne ton fichier <code>catalogue.json</code>.</p>
+    <div class="row">
+      <button id="btnAuto" class="btn sec" type="button">Recharger depuis le site</button>
+      <button id="btnFichier" class="btn sec" type="button">Ouvrir un catalogue.json</button>
+      <input id="inJson" type="file" accept=".json,application/json" hidden />
+      <span id="etat" class="badge">Aucun catalogue chargé</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Ajouter des dessins</h2>
+    <p class="hint">Sélectionne un ou plusieurs fichiers <code>.svg</code>. Le titre et l'identifiant sont déduits du nom du fichier, tu n'as plus qu'à corriger et choisir la catégorie et le niveau. Pense à déposer aussi ces mêmes fichiers dans le dossier <code>dessins/</code> de ton dépôt.</p>
+    <div id="drop" class="drop">
+      <b>Dépose tes SVG ici</b>
+      <span>ou clique pour les choisir</span>
+    </div>
+    <input id="inSvg" type="file" accept=".svg,image/svg+xml" multiple hidden />
+  </div>
+
+  <div class="card">
+    <h2>3. Catégories</h2>
+    <p class="hint">« Tous » reste toujours en premier, c'est le filtre par défaut de l'app.</p>
+    <div class="row">
+      <input id="newCat" type="text" placeholder="Nouvelle catégorie…" style="flex:1 1 220px" />
+      <button id="btnAddCat" class="btn sec" type="button">Ajouter</button>
+    </div>
+    <div id="catList" class="stats"></div>
+  </div>
+
+  <div class="card">
+    <h2>4. Les dessins</h2>
+    <div id="msg"></div>
+    <div class="scroll"><table id="tbl">
+      <thead><tr><th></th><th>Titre</th><th>Catégorie</th><th>Niveau</th><th>Mots-clés</th><th>Fichier</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <div id="stats" class="stats"></div>
+    <div class="sticky row">
+      <button id="btnExport" class="btn" type="button" disabled>Télécharger catalogue.json</button>
+      <button id="btnApercu" class="btn sec" type="button" disabled>Voir le JSON</button>
+      <span id="dirty" class="badge"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+const DIFFS=['Facile','Moyen','Expert'];
+let data={appTitle:"Kwaly'Kolor",categories:['Tous'],items:[]};
+let apercus={};      /* id -> objectURL d'un SVG tout juste déposé */
+let charge=false, modifie=false;
+
+const $=id=>document.getElementById(id);
+function slug(s){
+  return s.normalize('NFD').replace(/[̀-ͯ]/g,'')
+    .toLowerCase().replace(/\.[^.]+$/,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+}
+function nomRisque(chemin){
+  const n=chemin.split('/').pop();
+  return !/^[a-z0-9._-]+$/.test(n);
+}
+function joliTitre(nom){
+  const t=nom.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ').trim();
+  return t.charAt(0).toUpperCase()+t.slice(1);
+}
+function marquer(){ modifie=true; $('dirty').textContent='Modifications non enregistrées'; $('dirty').style.background='#ffedd5'; }
+function msg(txt,type){ $('msg').innerHTML = txt ? '<div class="alert '+type+'">'+txt+'</div>' : ''; }
+
+async function chargerAuto(){
+  try{
+    const r=await fetch('dessins/catalogue.json?t='+Date.now());
+    if(!r.ok) throw 0;
+    appliquer(await r.json(),'chargé depuis le site');
+  }catch(e){
+    $('etat').textContent='Chargement automatique impossible, ouvre le fichier à la main';
+    $('etat').style.background='#ffedd5';
+  }
+}
+function appliquer(json,origine){
+  data={appTitle:json.appTitle||"Kwaly'Kolor",
+        categories:Array.isArray(json.categories)&&json.categories.length?json.categories.slice():['Tous'],
+        items:Array.isArray(json.items)?json.items.map(i=>({...i,tags:i.tags||[]})):[]};
+  if(data.categories[0]!=='Tous') data.categories.unshift('Tous');
+  charge=true; modifie=false;
+  $('dirty').textContent=''; $('dirty').style.background='#eee';
+  $('etat').textContent=data.items.length+' dessins '+origine;
+  $('etat').style.background='#dcfce7';
+  $('btnExport').disabled=false; $('btnApercu').disabled=false;
+  dessiner();
+}
+
+$('btnAuto').onclick=chargerAuto;
+$('btnFichier').onclick=()=>$('inJson').click();
+$('inJson').onchange=e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const rd=new FileReader();
+  rd.onload=ev=>{ try{ appliquer(JSON.parse(ev.target.result),'chargés depuis '+f.name); msg('',''); }
+                  catch(err){ msg('Ce fichier n’est pas un JSON valide : '+err.message,'err'); } };
+  rd.readAsText(f); e.target.value='';
+};
+
+/* ---- ajout de SVG ---- */
+const drop=$('drop');
+drop.onclick=()=>$('inSvg').click();
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('over');};
+drop.ondragleave=()=>drop.classList.remove('over');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');ajouter([...e.dataTransfer.files]);};
+$('inSvg').onchange=e=>{ ajouter([...e.target.files]); e.target.value=''; };
+
+function ajouter(fichiers){
+  if(!charge){ msg('Charge d’abord le catalogue actuel, sinon tu risques d’effacer tes 44 dessins.','err'); return; }
+  const svg=fichiers.filter(f=>/\.svg$/i.test(f.name));
+  if(!svg.length){ msg('Aucun fichier .svg dans la sélection.','err'); return; }
+  let ajoutes=0, doublons=[];
+  svg.forEach(f=>{
+    let id=slug(f.name);
+    if(data.items.some(i=>i.id===id)){ doublons.push(f.name); return; }
+    apercus[id]=URL.createObjectURL(f);
+    data.items.push({id,title:joliTitre(f.name),
+      category:data.categories[1]||'Tous',difficulty:'Moyen',
+      file:'dessins/'+f.name,tags:[],_neuf:true});
+    ajoutes++;
+  });
+  marquer(); dessiner();
+  let t = ajoutes+' dessin(s) ajouté(s).';
+  if(doublons.length) t+=' Ignorés car déjà présents : '+doublons.join(', ')+'.';
+  msg(t, doublons.length?'err':'ok');
+}
+
+/* ---- catégories ---- */
+$('btnAddCat').onclick=()=>{
+  const v=$('newCat').value.trim();
+  if(!v) return;
+  if(data.categories.includes(v)){ msg('Cette catégorie existe déjà.','err'); return; }
+  data.categories.push(v); $('newCat').value=''; marquer(); dessiner(); msg('',''); 
+};
+
+function dessinerCats(){
+  const w=$('catList'); w.innerHTML='';
+  data.categories.forEach((c,i)=>{
+    const n=data.items.filter(it=>it.category===c).length;
+    const el=document.createElement('span'); el.className='stat';
+    el.innerHTML=c+' <b>'+(c==='Tous'?data.items.length:n)+'</b>';
+    if(i>0){
+      const x=document.createElement('button');
+      x.textContent='✕'; x.title='Supprimer cette catégorie';
+      x.style.cssText='border:none;background:none;cursor:pointer;color:#dc2626;margin-left:6px;font-weight:800';
+      x.onclick=()=>{
+        if(n>0){ msg('Impossible : '+n+' dessin(s) utilisent encore « '+c+' ». Change-les d’abord.','err'); return; }
+        data.categories.splice(i,1); marquer(); dessiner(); msg('','');
+      };
+      el.appendChild(x);
+    }
+    w.appendChild(el);
+  });
+}
+
+/* ---- tableau ---- */
+function dessiner(){
+  dessinerCats();
+  const tb=$('tbl').querySelector('tbody'); tb.innerHTML='';
+  data.items.forEach((it,idx)=>{
+    const tr=document.createElement('tr');
+    if(it._neuf) tr.className='neuf';
+    const src = apercus[it.id] || it.file;
+    tr.innerHTML=
+      '<td><img class="thumb" src="'+src+'" alt="" onerror="this.outerHTML=\'<div class=&quot;thumb vide&quot;>?</div>\'" /></td>'+
+      '<td><input data-k="title" value="'+(it.title||'').replace(/"/g,'&quot;')+'" /></td>'+
+      '<td><select data-k="category"></select></td>'+
+      '<td><select data-k="difficulty"></select></td>'+
+      '<td><input data-k="tags" value="'+(it.tags||[]).join(', ').replace(/"/g,'&quot;')+'" placeholder="femme, portrait…" /></td>'+
+      '<td class="cell-file">'+it.file+(nomRisque(it.file)?'<span class="warn">Nom à risque sur le web : espaces, accents ou majuscules. Renomme en <em>'+slug(it.file.split("/").pop())+'.svg</em> ici et dans ton dossier.</span>':'')+'</td>'+
+      '<td><button class="btn danger" type="button" style="padding:7px 11px">✕</button></td>';
+    const selC=tr.querySelector('[data-k=category]');
+    data.categories.filter(c=>c!=='Tous').forEach(c=>{
+      const o=document.createElement('option'); o.value=o.textContent=c;
+      if(c===it.category) o.selected=true; selC.appendChild(o);
+    });
+    if(!data.categories.includes(it.category)){
+      const o=document.createElement('option'); o.value=o.textContent=it.category; o.selected=true; selC.prepend(o);
+    }
+    const selD=tr.querySelector('[data-k=difficulty]');
+    DIFFS.forEach(d=>{ const o=document.createElement('option'); o.value=o.textContent=d;
+      if(d===it.difficulty) o.selected=true; selD.appendChild(o); });
+
+    tr.querySelectorAll('[data-k]').forEach(el=>{
+      el.onchange=()=>{
+        const k=el.dataset.k;
+        it[k] = (k==='tags') ? el.value.split(',').map(s=>s.trim()).filter(Boolean) : el.value;
+        marquer(); dessinerCats(); dessinerStats();
+      };
+    });
+    tr.querySelector('.danger').onclick=()=>{
+      if(!confirm('Retirer « '+it.title+' » du catalogue ?')) return;
+      data.items.splice(idx,1); marquer(); dessiner();
+    };
+    tb.appendChild(tr);
+  });
+  dessinerStats();
+}
+function dessinerStats(){
+  const w=$('stats'); w.innerHTML='';
+  const tot=document.createElement('span'); tot.className='stat';
+  tot.innerHTML='Total <b>'+data.items.length+'</b>'; w.appendChild(tot);
+  DIFFS.forEach(d=>{
+    const n=data.items.filter(i=>i.difficulty===d).length;
+    const el=document.createElement('span'); el.className='stat';
+    el.innerHTML=d+' <b>'+n+'</b>'; w.appendChild(el);
+  });
+  const risques=data.items.filter(i=>nomRisque(i.file)).length;
+  if(risques){
+    const el=document.createElement('span'); el.className='stat';
+    el.style.background='#fee2e2'; el.style.color='#991b1b';
+    el.innerHTML='Noms de fichiers à risque <b>'+risques+'</b>'; w.appendChild(el);
+  }
+  const vides=data.categories.filter(c=>c!=='Tous'&&!data.items.some(i=>i.category===c));
+  if(vides.length){
+    const el=document.createElement('span'); el.className='stat';
+    el.style.background='#ffedd5'; el.textContent='Catégories vides : '+vides.join(', ');
+    w.appendChild(el);
+  }
+}
+
+/* ---- export ---- */
+function construire(){
+  const out={appTitle:data.appTitle,categories:data.categories,
+    items:data.items.map(i=>({id:i.id,title:i.title,category:i.category,
+      difficulty:i.difficulty,file:i.file,tags:i.tags||[]}))};
+  return JSON.stringify(out,null,2);
+}
+function verifier(){
+  const pbs=[];
+  const ids=new Set();
+  data.items.forEach(i=>{
+    if(!i.title.trim()) pbs.push('Un dessin n’a pas de titre ('+i.file+')');
+    if(ids.has(i.id)) pbs.push('Identifiant en double : '+i.id);
+    ids.add(i.id);
+    if(!data.categories.includes(i.category)) pbs.push('« '+i.title+' » utilise une catégorie inconnue : '+i.category);
+  });
+  return pbs;
+}
+$('btnExport').onclick=()=>{
+  const pbs=verifier();
+  if(pbs.length){ msg('À corriger avant export :<br>• '+pbs.join('<br>• '),'err'); return; }
+  const b=new Blob([construire()],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(b); a.download='catalogue.json'; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  modifie=false; $('dirty').textContent='Exporté'; $('dirty').style.background='#dcfce7';
+  msg('catalogue.json téléchargé. Remplace le fichier dans <code>dessins/</code> de ton dépôt, et dépose les nouveaux SVG à côté.','ok');
+};
+$('btnApercu').onclick=()=>{
+  const w=window.open('','_blank');
+  w.document.write('<pre style="font:12px/1.5 ui-monospace,monospace;padding:16px;white-space:pre-wrap">'+
+    construire().replace(/[<&]/g,c=>({'<':'&lt;','&':'&amp;'}[c]))+'</pre>');
+  w.document.close();
+};
+window.addEventListener('beforeunload',e=>{ if(modifie){ e.preventDefault(); e.returnValue=''; } });
+
+chargerAuto();
+</script>
+</body>
+</html>
