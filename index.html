@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Coloriages</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --grad-pill: linear-gradient(135deg, #9d28d8 0%, #ec1e79 52%, #ff7f1e 100%);
+      --glass-card: rgba(255, 255, 255, 0.90);
+      --glass-soft: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.65);
+      --text-dark: #1d1427;
+      --text-muted: #6c5b7b;
+      --easy-bg: #dcfce7;
+      --easy-dot: #22c55e;
+      --easy-txt: #15803d;
+      --med-bg: #ffedd5;
+      --med-dot: #f97316;
+      --med-txt: #c2410c;
+      --exp-bg: #fce7f3;
+      --exp-dot: #ec1e79;
+      --exp-txt: #be185d;
+      --shadow-soft: 0 12px 32px rgba(80, 12, 72, 0.16);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-dark);
+      background: #ec1e79;
+    }
+
+    .app-bg {
+      position: fixed; inset: 0; z-index: -1;
+      background:
+        radial-gradient(circle at 8% 92%, #d9fb38 0%, rgba(217,251,56,0.75) 24%, transparent 56%),
+        radial-gradient(circle at 12% 10%, #ff7b1c 0%, rgba(255,123,28,0.85) 28%, transparent 60%),
+        radial-gradient(circle at 88% 12%, #7b2cbf 0%, rgba(123,44,191,0.85) 32%, transparent 65%),
+        radial-gradient(circle at 82% 65%, #ec1e79 0%, #ff512f 75%);
+      background-color: #ec1e79;
+    }
+
+    .app-shell {
+      display: flex; flex-direction: column;
+      width: 100%; height: 100%; max-width: 980px;
+      margin: 0 auto; position: relative;
+    }
+
+    .view {
+      display: none; flex-direction: column;
+      width: 100%; height: calc(100% - 68px);
+      overflow-y: auto; overflow-x: hidden;
+      padding: 18px 16px 28px;
+    }
+    .view.active { display: flex; }
+
+    .top-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 14px; padding: 4px 2px;
+    }
+    .app-title {
+      font-size: 2rem; font-weight: 800; color: #ffffff;
+      margin: 0; letter-spacing: -0.03em;
+      text-shadow: 0 2px 12px rgba(95, 10, 75, 0.25);
+    }
+    .fav-filter-btn {
+      background: rgba(255,255,255,0.24); border: 1px solid rgba(255,255,255,0.45);
+      color: #fff; border-radius: 999px; padding: 8px 14px;
+      font-size: 0.85rem; font-weight: 700; cursor: pointer;
+      backdrop-filter: blur(12px); display: flex; align-items: center; gap: 6px;
+      transition: transform 0.15s ease, background 0.2s;
+    }
+    .fav-filter-btn.active { background: #fff; color: #ec1e79; }
+
+    .action-bar { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .search-box {
+      flex: 1 1 190px; position: relative; display: flex; align-items: center;
+      background: var(--glass-card); border: 1px solid var(--glass-border);
+      border-radius: 999px; padding: 0 14px; height: 44px;
+      box-shadow: 0 6px 18px rgba(60, 10, 60, 0.10);
+      backdrop-filter: blur(14px);
+    }
+    .search-box input {
+      border: none; background: transparent; outline: none;
+      width: 100%; font-size: 0.92rem; font-family: inherit;
+      color: var(--text-dark); margin-left: 8px; user-select: text;
+    }
+    .import-btn {
+      flex: 0 0 auto; height: 44px; border: none; border-radius: 999px;
+      background: var(--grad-pill); color: #fff; font-family: inherit;
+      font-weight: 700; font-size: 0.88rem; padding: 0 18px;
+      cursor: pointer; display: flex; align-items: center; gap: 8px;
+      box-shadow: 0 8px 20px rgba(157, 40, 216, 0.32);
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+
+    .scroll-pills {
+      display: flex; gap: 9px; overflow-x: auto; padding-bottom: 6px;
+      margin-bottom: 10px; scrollbar-width: none; flex-shrink: 0;
+    }
+    .scroll-pills::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      flex: 0 0 auto; border: 1px solid rgba(255,255,255,0.6);
+      background: var(--glass-soft); color: var(--text-dark);
+      font-family: inherit; font-weight: 700; font-size: 0.84rem;
+      padding: 10px 16px; border-radius: 16px; cursor: pointer;
+      backdrop-filter: blur(12px); transition: all 0.18s ease;
+    }
+    .cat-pill.active {
+      background: var(--grad-pill); color: #fff;
+      border-color: rgba(255,255,255,0.8);
+      box-shadow: 0 8px 18px rgba(236, 30, 121, 0.35);
+    }
+
+    .diff-pills {
+      display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; flex-shrink: 0;
+    }
+    .diff-pill {
+      border: 1px solid rgba(255,255,255,0.6);
+      background: var(--glass-soft); color: var(--text-dark);
+      font-family: inherit; font-weight: 700; font-size: 0.82rem;
+      padding: 7px 14px; border-radius: 999px; cursor: pointer;
+      display: flex; align-items: center; gap: 6px;
+      backdrop-filter: blur(10px);
+    }
+    .diff-pill.active {
+      background: #ffffff; color: #1d1427;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.14);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .dot.easy { background: var(--easy-dot); }
+    .dot.med { background: var(--med-dot); }
+    .dot.exp { background: var(--exp-dot); }
+
+    .level-section-header {
+      grid-column: 1 / -1;
+      display: flex; align-items: center; gap: 10px;
+      margin: 8px 2px 2px; color: #fff; font-weight: 800; font-size: 0.98rem;
+      text-shadow: 0 2px 8px rgba(70, 8, 60, 0.28);
+    }
+    .level-section-line {
+      flex: 1; height: 1px; background: rgba(255,255,255,0.42);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (min-width: 700px) {
+      .cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    }
+
+    .drawing-card {
+      background: var(--glass-card);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px; padding: 10px;
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(16px);
+      display: flex; flex-direction: column;
+      transition: transform 0.18s ease;
+    }
+    .drawing-card:hover { transform: translateY(-2px); }
+
+    .card-thumb-wrap {
+      position: relative; width: 100%; aspect-ratio: 1 / 1;
+      background: #ffffff; border-radius: 15px; overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.06); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .card-thumb-wrap img {
+      width: 100%; height: 100%; object-fit: contain; padding: 6px; background: #fff;
+    }
+    .svg-tag {
+      position: absolute; top: 8px; left: 8px;
+      background: rgba(29,20,39,0.72); color: #fff;
+      font-size: 0.62rem; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+    }
+    .card-fav-btn {
+      position: absolute; top: 8px; right: 8px;
+      width: 32px; height: 32px; border-radius: 50%; border: none;
+      background: rgba(255,255,255,0.88); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: #7c6f8a; box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .card-fav-btn.liked { color: #ec1e79; }
+
+    .card-title {
+      font-size: 0.92rem; font-weight: 800; margin: 10px 4px 6px;
+      line-height: 1.25; color: var(--text-dark);
+    }
+    .card-footer {
+      margin-top: auto; padding: 2px 4px 2px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .card-meta { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .badge-diff {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 0.72rem; font-weight: 700; padding: 3px 9px;
+      border-radius: 999px; width: fit-content;
+    }
+    .badge-diff.Facile { background: var(--easy-bg); color: var(--easy-txt); }
+    .badge-diff.Moyen { background: var(--med-bg); color: var(--med-txt); }
+    .badge-diff.Expert { background: var(--exp-bg); color: var(--exp-txt); }
+    .card-cat-label {
+      font-size: 0.72rem; color: var(--text-muted); font-weight: 600;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .colorier-btn {
+      border: none; border-radius: 999px;
+      background: var(--grad-pill); color: #fff;
+      font-family: inherit; font-weight: 700; font-size: 0.78rem;
+      padding: 8px 14px; cursor: pointer; flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(236, 30, 121, 0.28);
+    }
+
+    .bottom-nav {
+      height: 68px; width: 100%;
+      background: rgba(255, 250, 248, 0.92);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(255,255,255,0.7);
+      display: flex; align-items: center; justify-content: space-around;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      z-index: 20;
+    }
+    .nav-tab {
+      border: none; background: transparent; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      font-family: inherit; font-size: 0.78rem; font-weight: 700;
+      color: #8b7d98; padding: 8px 24px;
+    }
+    .nav-tab svg { width: 23px; height: 23px; }
+    .nav-tab.active { color: #ec1e79; }
+
+    .section-card {
+      background: var(--glass-card); border: 1px solid var(--glass-border);
+      border-radius: 24px; padding: 16px; margin-bottom: 18px;
+      box-shadow: var(--shadow-soft); backdrop-filter: blur(16px);
+    }
+    .section-head {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;
+    }
+    .section-head h2 { margin: 0; font-size: 1.08rem; font-weight: 800; }
+    .slot-counter {
+      font-size: 0.78rem; font-weight: 800; padding: 4px 11px;
+      border-radius: 999px; background: var(--grad-pill); color: #fff;
+    }
+    .slots-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 480px) { .slots-grid { grid-template-columns: 1fr; } }
+    .draft-slot {
+      border-radius: 18px; padding: 10px;
+      background: rgba(255,255,255,0.75);
+      border: 2px dashed rgba(236, 30, 121, 0.32);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 175px;
+    }
+    .draft-slot.occupied { border-style: solid; border-color: rgba(236, 30, 121, 0.25); background: #fff; }
+    .draft-slot img { width: 100%; height: 125px; object-fit: contain; border-radius: 12px; background: #fff; margin-bottom: 8px; }
+    .slot-empty-label { font-size: 0.82rem; color: var(--text-muted); font-weight: 700; text-align: center; }
+    .slot-actions { display: flex; gap: 6px; width: 100%; margin-top: auto; }
+    .slot-btn { flex: 1; border: none; border-radius: 10px; padding: 7px 8px; font-family: inherit; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
+    .slot-btn.resume { background: var(--grad-pill); color: #fff; }
+    .slot-btn.del { background: #fee2e2; color: #dc2626; flex: 0 0 34px; }
+
+    /* STUDIO */
+    .studio-overlay {
+      position: fixed; inset: 0; z-index: 50;
+      display: none; flex-direction: column;
+      background:
+        radial-gradient(circle at 8% 92%, #d9fb38 0%, rgba(217,251,56,0.78) 24%, transparent 56%),
+        radial-gradient(circle at 12% 10%, #ff7b1c 0%, rgba(255,123,28,0.88) 28%, transparent 60%),
+        radial-gradient(circle at 88% 12%, #7b2cbf 0%, rgba(123,44,191,0.88) 32%, transparent 65%),
+        radial-gradient(circle at 82% 65%, #ec1e79 0%, #ff512f 75%);
+    }
+    .studio-overlay.open { display: flex; }
+
+    .studio-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 6px; padding: 10px 12px 6px; flex-shrink: 0;
+    }
+    .top-left-group, .top-right-group { display: flex; align-items: center; gap: 6px; }
+    .circle-glass-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.55);
+      background: rgba(255,255,255,0.82); color: var(--text-dark);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-weight: 800; font-size: 1rem;
+    }
+    .circle-glass-btn:disabled { opacity: 0.42; cursor: default; }
+    .zoom-pill {
+      height: 36px; padding: 0 12px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.55);
+      background: rgba(255,255,255,0.82); color: var(--text-dark);
+      font-family: inherit; font-weight: 800; font-size: 0.8rem; cursor: pointer;
+    }
+    .lock-toggle {
+      height: 38px; padding: 0 10px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.55);
+      background: rgba(255,255,255,0.82);
+      display: flex; align-items: center; gap: 7px; cursor: pointer;
+    }
+    .lock-toggle span { font-size: 0.68rem; font-weight: 800; line-height: 1.05; text-align: right; }
+    .switch-track { width: 34px; height: 20px; border-radius: 999px; background: #cbd5e1; position: relative; }
+    .lock-toggle.active .switch-track { background: #ff7b1c; }
+    .switch-thumb { width: 16px; height: 16px; border-radius: 50%; background: #fff; position: absolute; top: 2px; left: 2px; transition: transform 0.2s; }
+    .lock-toggle.active .switch-thumb { transform: translateX(14px); }
+
+    .finish-btn {
+      height: 38px; padding: 0 15px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.7);
+      background: var(--grad-pill); color: #fff;
+      font-family: inherit; font-weight: 800; font-size: 0.82rem; cursor: pointer;
+    }
+    .studio-subtitle { text-align: center; color: rgba(255,255,255,0.92); font-size: 0.76rem; font-weight: 700; margin-bottom: 6px; }
+
+    .canvas-stage {
+      flex: 1; margin: 0 12px 10px;
+      background: rgba(255,255,255,0.96);
+      border-radius: 22px; position: relative; overflow: hidden;
+      box-shadow: 0 14px 36px rgba(55, 8, 52, 0.24);
+      display: flex; align-items: center; justify-content: center;
+      touch-action: none;
+    }
+    .canvas-transform-box {
+      position: relative; transform-origin: 0 0;
+      box-shadow: 0 2px 14px rgba(0,0,0,0.08);
+      background: #ffffff;
+    }
+    .canvas-transform-box canvas {
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 100%; display: block;
+    }
+    #lineCanvas { pointer-events: none; }
+    /* Vector SVG overlay with multiply blend so 1200% zoom remains 100% vector crisp! */
+    #vectorSvgOverlay {
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 100%; display: none;
+      pointer-events: none; mix-blend-mode: multiply;
+    }
+
+    .pan-mode-fab {
+      position: absolute; top: 10px; right: 10px; z-index: 6;
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.08); background: rgba(255,255,255,0.92);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      cursor: pointer; font-size: 0.95rem; display: flex; align-items: center; justify-content: center;
+    }
+    .pan-mode-fab.active { background: var(--grad-pill); color: #fff; }
+
+    .studio-dock {
+      background: rgba(255, 248, 250, 0.95);
+      backdrop-filter: blur(22px);
+      border-radius: 26px 26px 0 0;
+      padding: 6px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -10px 30px rgba(65, 10, 58, 0.18);
+      flex-shrink: 0; position: relative; z-index: 15;
+    }
+    .drawer-grabber-zone { display: flex; flex-direction: column; align-items: center; padding: 4px 0 6px; cursor: pointer; touch-action: none; }
+    .grabber-bar { width: 42px; height: 5px; border-radius: 999px; background: rgba(110, 88, 125, 0.32); margin-bottom: 6px; }
+    .active-family-row { width: 100%; display: flex; align-items: center; justify-content: space-between; }
+    .active-family-title { font-size: 0.82rem; font-weight: 800; color: var(--text-dark); }
+    .slide-hint { font-size: 0.72rem; font-weight: 700; color: #ec1e79; }
+
+    .color-roulette-wrap { display: flex; align-items: center; gap: 10px; padding: 6px 0 10px; border-bottom: 1px solid rgba(0,0,0,0.07); }
+    .color-roulette { display: flex; gap: 9px; overflow-x: auto; flex: 1; padding: 3px 2px; scrollbar-width: none; }
+    .color-roulette::-webkit-scrollbar { display: none; }
+    .swatch-btn {
+      flex: 0 0 34px; width: 34px; height: 34px; border-radius: 50%;
+      border: 2.5px solid #ffffff; cursor: pointer;
+      box-shadow: 0 2px 7px rgba(0,0,0,0.16); position: relative;
+    }
+    .swatch-btn.active { transform: scale(1.16); outline: 2.5px solid #ec1e79; }
+    .swatch-btn.shimmer::after {
+      content: '✦'; position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.9); font-size: 0.7rem;
+    }
+    .custom-wheel-label {
+      flex: 0 0 36px; width: 36px; height: 36px; border-radius: 50%;
+      background: conic-gradient(#ff0055, #ff9900, #ffee00, #33cc33, #0099ff, #9933ff, #ff0055);
+      border: 2.5px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      cursor: pointer; position: relative; overflow: hidden;
+    }
+    .custom-wheel-label input[type="color"] { opacity: 0; position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+
+    .tool-families-row { display: flex; gap: 6px; overflow-x: auto; padding: 8px 0 6px; scrollbar-width: none; }
+    .tool-families-row::-webkit-scrollbar { display: none; }
+    .family-tab {
+      flex: 1 0 auto; border: none; background: transparent;
+      border-radius: 14px; padding: 6px 10px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-family: inherit; font-size: 0.72rem; font-weight: 700; color: #5b4d68;
+    }
+    .family-tab span.ico { font-size: 1.15rem; }
+    .family-tab.active { background: var(--grad-pill); color: #fff; box-shadow: 0 4px 12px rgba(236, 30, 121, 0.28); }
+
+    .variants-row { display: flex; gap: 7px; overflow-x: auto; padding: 4px 0 8px; scrollbar-width: none; }
+    .variants-row::-webkit-scrollbar { display: none; }
+    .variant-pill {
+      flex: 0 0 auto; border: 1px solid rgba(0,0,0,0.12);
+      background: #ffffff; color: var(--text-dark);
+      border-radius: 999px; padding: 5px 12px;
+      font-family: inherit; font-size: 0.75rem; font-weight: 700; cursor: pointer;
+    }
+    .variant-pill.active { border-color: #ec1e79; background: #fdf2f8; color: #be185d; }
+
+    .sliders-row { display: flex; align-items: center; gap: 14px; padding-top: 2px; }
+    .slider-group { flex: 1; display: flex; align-items: center; gap: 8px; font-size: 0.74rem; font-weight: 700; }
+    .slider-group input[type="range"] { flex: 1; accent-color: #ec1e79; height: 4px; cursor: pointer; }
+
+    .palette-sheet-backdrop {
+      position: fixed; inset: 0; background: rgba(25, 8, 32, 0.42);
+      z-index: 70; display: none; align-items: flex-end; justify-content: center;
+    }
+    .palette-sheet-backdrop.open { display: flex; }
+    .palette-sheet {
+      width: 100%; max-width: 680px; max-height: 82vh;
+      background: rgba(255, 251, 253, 0.97); border-radius: 28px 28px 0 0;
+      padding: 10px 16px 22px; display: flex; flex-direction: column;
+    }
+    .sheet-header { display: flex; align-items: center; justify-content: space-between; padding: 6px 4px 12px; }
+    .sheet-header h3 { margin: 0; font-size: 1.18rem; font-weight: 800; }
+    .close-sheet-btn { border: none; background: rgba(0,0,0,0.07); border-radius: 999px; padding: 6px 12px; font-family: inherit; font-weight: 700; cursor: pointer; }
+    .families-list { overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-bottom: 10px; }
+    .family-row-card { border-radius: 18px; padding: 10px 12px; background: rgba(255,255,255,0.85); border: 2px solid rgba(0,0,0,0.06); cursor: pointer; }
+    .family-row-card.selected { border-color: #ec1e79; background: linear-gradient(90deg, rgba(236,30,121,0.06), rgba(255,123,28,0.06)); }
+    .family-row-title { font-size: 0.86rem; font-weight: 800; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; }
+    .family-row-swatches { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+    .family-row-swatches::-webkit-scrollbar { display: none; }
+    .mini-swatch { flex: 0 0 30px; width: 30px; height: 30px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.15); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 90;
+      background: rgba(22, 8, 30, 0.58); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: #fff; border-radius: 24px; padding: 20px; width: 100%; max-width: 480px; max-height: 88vh; overflow-y: auto; }
+    .modal-box h3 { margin: 0 0 8px; font-size: 1.15rem; font-weight: 800; }
+    .modal-box p { margin: 0 0 14px; font-size: 0.86rem; color: var(--text-muted); }
+    .preview-converter-box { width: 100%; aspect-ratio: 1 / 1; max-height: 270px; background: #f8fafc; border-radius: 16px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 12px; }
+    .preview-converter-box canvas { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px; flex-wrap: wrap; }
+    .btn-secondary { border: 1px solid #cbd5e1; background: #fff; color: var(--text-dark); border-radius: 999px; padding: 9px 16px; font-family: inherit; font-weight: 700; cursor: pointer; }
+    .btn-primary { border: none; background: var(--grad-pill); color: #fff; border-radius: 999px; padding: 9px 18px; font-family: inherit; font-weight: 700; cursor: pointer; }
+
+    .toast {
+      position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%);
+      background: rgba(25, 14, 36, 0.92); color: #fff;
+      padding: 10px 18px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+      z-index: 120; display: none;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="app-bg"></div>
+
+  <div class="app-shell">
+    <section id="viewCatalogue" class="view active">
+      <header class="top-header">
+        <h1 id="appMainTitle" class="app-title">Coloriages</h1>
+        <button id="favFilterBtn" class="fav-filter-btn" type="button"><span>♥</span> Favoris</button>
+      </header>
+
+      <div class="action-bar">
+        <div class="search-box">
+          <span>🔍</span>
+          <input id="searchInput" type="text" placeholder="Rechercher un dessin..." />
+        </div>
+        <button id="openImportBtn" class="import-btn" type="button">
+          <span>🖼️</span> Importer Photo → Dessin
+        </button>
+        <input id="hiddenFileInput" type="file" accept="image/*" style="display:none" />
+      </div>
+
+      <div id="categoryPills" class="scroll-pills"></div>
+
+      <div id="difficultyPills" class="diff-pills">
+        <button class="diff-pill active" data-diff="Tous" type="button">Tous les niveaux</button>
+        <button class="diff-pill" data-diff="Facile" type="button"><span class="dot easy"></span>Facile</button>
+        <button class="diff-pill" data-diff="Moyen" type="button"><span class="dot med"></span>Moyen</button>
+        <button class="diff-pill" data-diff="Expert" type="button"><span class="dot exp"></span>Expert</button>
+      </div>
+
+      <div id="catalogueGrid" class="cards-grid"></div>
+    </section>
+
+    <section id="viewGallery" class="view">
+      <header class="top-header"><h1 class="app-title">Ma Galerie</h1></header>
+      <div class="section-card">
+        <div class="section-head">
+          <h2>Dessins non terminés</h2>
+          <span id="draftCounterBadge" class="slot-counter">0 / 3 emplacements</span>
+        </div>
+        <div id="draftSlotsGrid" class="slots-grid"></div>
+      </div>
+      <div class="section-card">
+        <div class="section-head">
+          <h2>Œuvres terminées</h2>
+          <span id="finishedCountLabel" style="font-size:0.82rem;font-weight:700;color:var(--text-muted)">Illimité</span>
+        </div>
+        <div id="finishedGrid" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <nav class="bottom-nav">
+      <button class="nav-tab active" data-target="viewCatalogue" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+        <span>Catalogue</span>
+      </button>
+      <button class="nav-tab" data-target="viewGallery" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>Ma Galerie</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- STUDIO -->
+  <div id="studioOverlay" class="studio-overlay">
+    <div class="studio-topbar">
+      <div class="top-left-group">
+        <button id="btnStudioBack" class="circle-glass-btn" type="button">‹</button>
+        <button id="btnUndo" class="circle-glass-btn" type="button">↶</button>
+        <button id="btnRedo" class="circle-glass-btn" type="button">↷</button>
+        <button id="btnZoomCycle" class="zoom-pill" type="button">100%</button>
+      </div>
+      <div class="top-right-group">
+        <div id="btnRegionLock" class="lock-toggle active" role="button">
+          <span>Ne pas<br/>déborder</span>
+          <div class="switch-track"><div class="switch-thumb"></div></div>
+        </div>
+        <button id="btnFinishArtwork" class="finish-btn" type="button">Terminer</button>
+      </div>
+    </div>
+
+    <div id="studioDrawingSubtitle" class="studio-subtitle">Portraits • Niveau Facile</div>
+
+    <div id="canvasStage" class="canvas-stage">
+      <button id="btnPanToggle" class="pan-mode-fab" type="button">✋</button>
+      <div id="canvasTransformBox" class="canvas-transform-box">
+        <canvas id="colorCanvas"></canvas>
+        <canvas id="lineCanvas"></canvas>
+        <img id="vectorSvgOverlay" alt="" />
+      </div>
+    </div>
+
+    <div class="studio-dock">
+      <div id="drawerGrabber" class="drawer-grabber-zone">
+        <div class="grabber-bar"></div>
+        <div class="active-family-row">
+          <div id="activePaletteName" class="active-family-title">Carnations & Peaux</div>
+          <div class="slide-hint">▲ Familles de couleurs</div>
+        </div>
+      </div>
+
+      <div class="color-roulette-wrap">
+        <div id="colorRoulette" class="color-roulette"></div>
+        <label class="custom-wheel-label">
+          <input id="customColorPicker" type="color" value="#ec1e79" />
+        </label>
+      </div>
+
+      <div id="toolFamiliesRow" class="tool-families-row"></div>
+      <div id="toolVariantsRow" class="variants-row"></div>
+
+      <div class="sliders-row">
+        <div class="slider-group">
+          <span>Opacité</span>
+          <input id="opacitySlider" type="range" min="10" max="100" value="85" />
+        </div>
+        <div class="slider-group">
+          <span>Taille</span>
+          <input id="sizeSlider" type="range" min="2" max="70" value="18" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-UP PALETTES -->
+  <div id="paletteSheetBackdrop" class="palette-sheet-backdrop">
+    <div class="palette-sheet">
+      <div style="width:44px;height:5px;border-radius:99px;background:#cbd5e1;margin:0 auto 6px;"></div>
+      <div class="sheet-header">
+        <h3>Familles de couleurs</h3>
+        <button id="closePaletteSheet" class="close-sheet-btn" type="button">Fermer ✕</button>
+      </div>
+      <div id="familiesSheetList" class="families-list"></div>
+    </div>
+  </div>
+
+  <!-- PHOTO -> DESSIN -->
+  <div id="converterModal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3>Convertir Photo → Dessin</h3>
+      <p>Transformation locale instantanée en traits noirs nets sur fond blanc pur.</p>
+      <div class="preview-converter-box"><canvas id="converterPreviewCanvas"></canvas></div>
+      <div class="slider-group" style="margin-bottom:8px;">
+        <span>Finesse des traits</span>
+        <input id="thresholdSlider" type="range" min="5" max="45" value="18" />
+      </div>
+      <input id="importDrawingTitle" type="text" placeholder="Titre du dessin importé..." style="width:100%;padding:10px 14px;border-radius:12px;border:1px solid #cbd5e1;font-family:inherit;margin-top:4px;user-select:text;" />
+      <div class="modal-actions">
+        <button id="cancelConvertBtn" class="btn-secondary" type="button">Annuler</button>
+        <button id="saveCatalogueConvertBtn" class="btn-secondary" type="button">+ Ajouter au catalogue</button>
+        <button id="colorNowConvertBtn" class="btn-primary" type="button">Colorier maintenant</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-SLOT REPLACEMENT -->
+  <div id="replaceSlotModal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3>3 dessins non terminés atteints</h3>
+      <p>Choisis quel brouillon remplacer parmi tes 3 emplacements en cours :</p>
+      <div id="replaceSlotsChoices" style="display:flex;flex-direction:column;gap:8px;"></div>
+      <div class="modal-actions">
+        <button id="cancelReplaceSlotBtn" class="btn-secondary" type="button">Annuler</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastMsg" class="toast"></div>
+
+  <script>
+    const COLOR_FAMILIES = [
+      { id: 'peaux', name: 'Carnations & Peaux', shimmer: false, colors: ['#3B1F14', '#4E2A1B', '#643722', '#7C472B', '#925736', '#A86943', '#BC7B52', '#C98A63', '#D49A73', '#DFAA84', '#E8B996', '#F0C8A8', '#F6D7BC', '#FCE5D0', '#8D4A38', '#5A3228'] },
+      { id: 'cheveux', name: 'Cheveux & Coiffures', shimmer: false, colors: ['#141115', '#241C18', '#3B281E', '#543524', '#6F452C', '#8E5833', '#B57B45', '#D7A45E', '#A33928', '#7C1D3F', '#4A2556', '#9EA3AC'] },
+      { id: 'maquillage', name: 'Maquillage & Gloss', shimmer: false, colors: ['#E6959E', '#F2A79E', '#C96A5B', '#CE4268', '#7A2352', '#B91C2E', '#D89E8A', '#F472B6', '#FB7185', '#A8385D', '#8C3B32', '#F9A8D4', '#E11D48', '#FDA4AF'] },
+      { id: 'paillettes', name: 'Nacres & Paillettes', shimmer: true, colors: ['#F3D58D', '#D4945A', '#E29E95', '#C97A53', '#F59E0B', '#FB7185', '#F472B6', '#C4B5FD', '#93C5FD', '#A7F3D0', '#CBD5E1', '#FFF8E7'] },
+      { id: 'caraibe', name: 'Caraïbe & Guyane', shimmer: false, colors: ['#14532D', '#2E7D32', '#65A30D', '#0D9488', '#06B6D4', '#0284C7', '#1D4ED8', '#FACC15', '#F59E0B', '#F97316', '#EA580C', '#E11D48', '#BE123C', '#78350F', '#92400E', '#FEF08A'] },
+      { id: 'madras', name: 'Madras & Traditions', shimmer: false, colors: ['#FBBF24', '#DC2626', '#1E3A8A', '#059669', '#DB2777', '#F97316', '#7C2D12', '#FAF5E8', '#15803D', '#2563EB', '#E11D48', '#FDE047'] },
+      { id: 'pastels', name: 'Pastels & Pops', shimmer: false, colors: ['#F9A8D4', '#EC1E79', '#FB923C', '#FEF08A', '#86EFAC', '#C4B5FD', '#7DD3FC', '#FDBA74', '#F43F5E', '#A855F7', '#2DD4BF', '#D9F938'] }
+    ];
+
+    const TOOL_FAMILIES = [
+      { id: 'crayons', label: 'Crayons', icon: '✏️', variants: [
+        { id: 'crayon_sec', label: 'Crayon sec', size: 10, opacity: 75 },
+        { id: 'crayon_gras', label: 'Crayon gras / cire', size: 16, opacity: 92 },
+        { id: 'pastel_sec', label: 'Pastel sec', size: 22, opacity: 70 }
+      ]},
+      { id: 'pinceaux', label: 'Pinceaux', icon: '🖌️', variants: [
+        { id: 'gouache', label: 'Gouache opaque', size: 20, opacity: 96 },
+        { id: 'aquarelle', label: 'Aquarelle humide', size: 28, opacity: 38 },
+        { id: 'pinceau_plat', label: 'Pinceau plat', size: 26, opacity: 88 },
+        { id: 'pinceau_fin', label: 'Pinceau fin', size: 6, opacity: 95 }
+      ]},
+      { id: 'feutres', label: 'Feutres', icon: '🖍️', variants: [
+        { id: 'feutre_fin', label: 'Pointe fine', size: 7, opacity: 95 },
+        { id: 'marqueur_alcool', label: 'Marqueur alcool', size: 20, opacity: 65 },
+        { id: 'feutre_pinceau', label: 'Feutre pinceau', size: 15, opacity: 88 }
+      ]},
+      { id: 'eponges', label: 'Éponges', icon: '🧽', variants: [
+        { id: 'eponge_marine', label: 'Éponge marine', size: 34, opacity: 62 },
+        { id: 'eponge_tampon', label: 'Éponge tampon', size: 32, opacity: 48 },
+        { id: 'aerographe', label: 'Aérographe / Spray', size: 36, opacity: 45 }
+      ]},
+      { id: 'maquillage', label: 'Maquillage', icon: '💄', variants: [
+        { id: 'blush_poudre', label: 'Blush poudre', size: 38, opacity: 32 },
+        { id: 'highlighter', label: 'Highlighter nacré', size: 24, opacity: 55 },
+        { id: 'fard_satine', label: 'Fard satiné', size: 20, opacity: 62 },
+        { id: 'gloss_brillant', label: 'Gloss brillant', size: 14, opacity: 78 }
+      ]},
+      { id: 'melangeurs', label: 'Outils & Paillettes', icon: '✨', variants: [
+        { id: 'paillettes_fines', label: 'Paillettes fines', size: 26, opacity: 85 },
+        { id: 'estompe_seche', label: 'Estompe sèche', size: 24, opacity: 55 },
+        { id: 'pinceau_humide', label: 'Pinceau humide', size: 26, opacity: 65 },
+        { id: 'pipette', label: 'Pipette', size: 10, opacity: 100 },
+        { id: 'gomme', label: 'Gomme précise', size: 18, opacity: 100 }
+      ]}
+    ];
+
+    let CATEGORIES = [
+      'Tous',
+      'Portraits',
+      'Paysages',
+      'Fleurs & Faune',
+      'Mandalas',
+      'Vie Marine',
+      'Plage & Lifestyle'
+    ];
+    const DIFF_ORDER = { 'Facile': 1, 'Moyen': 2, 'Expert': 3 };
+
+    const DB_NAME = 'ColoriageStudioDB_v2';
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains('drafts')) db.createObjectStore('drafts', { keyPath: 'slotId' });
+          if (!db.objectStoreNames.contains('finished')) db.createObjectStore('finished', { keyPath: 'id' });
+          if (!db.objectStoreNames.contains('customDrawings')) db.createObjectStore('customDrawings', { keyPath: 'id' });
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    async function dbGetAll(storeName) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const req = db.transaction(storeName, 'readonly').objectStore(storeName).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    async function dbPut(storeName, val) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, 'readwrite');
+        tx.objectStore(storeName).put(val);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+    async function dbDelete(storeName, key) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, 'readwrite');
+        tx.objectStore(storeName).delete(key);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    let catalogueItems = [];
+    let activeCategory = 'Tous';
+    let activeDifficulty = 'Tous';
+    let searchQuery = '';
+    let onlyFavorites = false;
+    let favoritesSet = new Set(JSON.parse(localStorage.getItem('coloriage_favs') || '[]'));
+
+    let currentDrawing = null;
+    let currentDraftSlot = null;
+    let activeColorFamily = COLOR_FAMILIES[0];
+    let activeColor = COLOR_FAMILIES[0].colors[0];
+    let activeToolFamily = TOOL_FAMILIES[0];
+    let activeVariant = TOOL_FAMILIES[0].variants[0];
+    let brushSize = 18;
+    let brushOpacity = 0.85;
+    let regionLockEnabled = true;
+    let panModeEnabled = false;
+
+    const colorCanvas = document.getElementById('colorCanvas');
+    const lineCanvas = document.getElementById('lineCanvas');
+    const vectorSvgOverlay = document.getElementById('vectorSvgOverlay');
+    const colorCtx = colorCanvas.getContext('2d', { willReadFrequently: true });
+    const lineCtx = lineCanvas.getContext('2d', { willReadFrequently: true });
+    let inkMask = null;
+    let activeRegionMask = null;
+    let canvasW = 1400, canvasH = 1400;
+
+    let viewScale = 1, baseFitScale = 1;
+    let panX = 0, panY = 0;
+    let undoStack = [], redoStack = [];
+    const MAX_UNDO = 20;
+
+    function showToast(msg) {
+      const t = document.getElementById('toastMsg');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove('show'), 2400);
+    }
+
+    function checkImageExists(src) {
+      return new Promise((resolve) => {
+        if (src.startsWith('data:')) return resolve(src);
+        const img = new Image();
+        img.onload = () => resolve(src);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    async function resolveExistingFile(filePath) {
+      const found = await checkImageExists(filePath);
+      if (found) return found;
+      const base = filePath.replace(/\.(svg|png|jpg|jpeg)$/i, '');
+      for (const ext of ['.svg', '.png', '.jpg']) {
+        if (base + ext === filePath) continue;
+        const alt = await checkImageExists(base + ext);
+        if (alt) return alt;
+      }
+      return null;
+    }
+
+    async function loadCatalogue() {
+      let rawList = [];
+      try {
+        const res = await fetch('dessins/catalogue.json', { cache: 'no-cache' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.appTitle) document.getElementById('appMainTitle').textContent = data.appTitle;
+          if (Array.isArray(data.categories)) CATEGORIES = data.categories;
+          rawList = data.items || [];
+        }
+      } catch (err) {}
+
+      const resolved = await Promise.all(rawList.map(async (item) => {
+        const actualFile = await resolveExistingFile(item.file);
+        return actualFile ? { ...item, file: actualFile } : null;
+      }));
+      const customSaved = await dbGetAll('customDrawings');
+      catalogueItems = [...customSaved.reverse(), ...resolved.filter(Boolean)];
+      renderCategoryPills();
+      renderCatalogue();
+    }
+
+    function renderCategoryPills() {
+      const wrap = document.getElementById('categoryPills');
+      wrap.innerHTML = '';
+      CATEGORIES.forEach((cat) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'cat-pill' + (activeCategory === cat ? ' active' : '');
+        b.textContent = cat;
+        b.onclick = () => {
+          activeCategory = cat;
+          renderCategoryPills();
+          renderCatalogue();
+        };
+        wrap.appendChild(b);
+      });
+    }
+
+    function renderCatalogue() {
+      const grid = document.getElementById('catalogueGrid');
+      grid.innerHTML = '';
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = catalogueItems.filter((item) => {
+        if (activeCategory !== 'Tous' && item.category !== activeCategory) return false;
+        if (activeDifficulty !== 'Tous' && item.difficulty !== activeDifficulty) return false;
+        if (onlyFavorites && !favoritesSet.has(item.id)) return false;
+        if (q) {
+          const hay = (item.title + ' ' + item.category + ' ' + (item.tags || []).join(' ')).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      // Strictly sort by Level: Facile -> Moyen -> Expert
+      filtered.sort((a, b) => (DIFF_ORDER[a.difficulty] || 9) - (DIFF_ORDER[b.difficulty] || 9));
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1;background:rgba(255,255,255,0.88);padding:26px;border-radius:20px;text-align:center;font-weight:700;">Aucun dessin trouvé pour ce filtre.</div>`;
+        return;
+      }
+
+      let lastDiff = null;
+      filtered.forEach((item) => {
+        if (activeDifficulty === 'Tous' && item.difficulty !== lastDiff) {
+          lastDiff = item.difficulty;
+          const hdr = document.createElement('div');
+          hdr.className = 'level-section-header';
+          hdr.innerHTML = `<span>Niveau ${lastDiff}</span><div class="level-section-line"></div>`;
+          grid.appendChild(hdr);
+        }
+
+        const card = document.createElement('article');
+        card.className = 'drawing-card';
+        const isFav = favoritesSet.has(item.id);
+        const isSvg = item.file.toLowerCase().endsWith('.svg');
+        const dotClass = item.difficulty === 'Facile' ? 'easy' : (item.difficulty === 'Moyen' ? 'med' : 'exp');
+
+        card.innerHTML = `
+          <div class="card-thumb-wrap">
+            <img src="${item.file}" alt="${item.title}" loading="lazy" />
+            ${isSvg ? '<span class="svg-tag">SVG HD</span>' : ''}
+            <button class="card-fav-btn ${isFav ? 'liked' : ''}" type="button">${isFav ? '♥' : '♡'}</button>
+          </div>
+          <div class="card-title">${item.title}</div>
+          <div class="card-footer">
+            <div class="card-meta">
+              <span class="badge-diff ${item.difficulty}"><span class="dot ${dotClass}"></span>${item.difficulty}</span>
+              <span class="card-cat-label">${item.category}</span>
+            </div>
+            <button class="colorier-btn" type="button">Colorier</button>
+          </div>
+        `;
+        card.querySelector('.card-fav-btn').onclick = (e) => {
+          e.stopPropagation();
+          if (favoritesSet.has(item.id)) favoritesSet.delete(item.id);
+          else favoritesSet.add(item.id);
+          localStorage.setItem('coloriage_favs', JSON.stringify([...favoritesSet]));
+          renderCatalogue();
+        };
+        card.querySelector('.card-thumb-wrap').onclick = () => requestOpenDrawing(item);
+        card.querySelector('.colorier-btn').onclick = () => requestOpenDrawing(item);
+        grid.appendChild(card);
+      });
+    }
+
+    async function requestOpenDrawing(drawingItem) {
+      const drafts = await dbGetAll('drafts');
+      const existing = drafts.find((d) => d.drawingId === drawingItem.id);
+      if (existing) {
+        openStudioWithDrawing(drawingItem, existing.slotId, existing.colorDataUrl);
+        return;
+      }
+      const usedSlots = new Set(drafts.map((d) => d.slotId));
+      for (let s = 1; s <= 3; s++) {
+        if (!usedSlots.has(s)) {
+          openStudioWithDrawing(drawingItem, s, null);
+          return;
+        }
+      }
+      const modal = document.getElementById('replaceSlotModal');
+      const box = document.getElementById('replaceSlotsChoices');
+      box.innerHTML = '';
+      drafts.sort((a, b) => a.slotId - b.slotId).forEach((d) => {
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.style.cssText = 'display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;border:1px solid #e2e8f0;background:#f8fafc;cursor:pointer;text-align:left;font-family:inherit;';
+        row.innerHTML = `
+          <img src="${d.previewDataUrl}" style="width:54px;height:54px;object-fit:contain;border-radius:10px;background:#fff;border:1px solid #e2e8f0;" />
+          <div style="flex:1;">
+            <div style="font-weight:800;font-size:0.88rem;">Emplacement ${d.slotId} : ${d.title}</div>
+            <div style="font-size:0.75rem;color:#64748b;">Remplacer ce dessin non terminé</div>
+          </div>
+        `;
+        row.onclick = async () => {
+          modal.classList.remove('open');
+          await dbDelete('drafts', d.slotId);
+          openStudioWithDrawing(drawingItem, d.slotId, null);
+        };
+        box.appendChild(row);
+      });
+      modal.classList.add('open');
+    }
+
+    async function renderGallery() {
+      const drafts = await dbGetAll('drafts');
+      const draftMap = new Map(drafts.map((d) => [d.slotId, d]));
+      document.getElementById('draftCounterBadge').textContent = `${drafts.length} / 3 emplacements`;
+
+      const slotsGrid = document.getElementById('draftSlotsGrid');
+      slotsGrid.innerHTML = '';
+      for (let s = 1; s <= 3; s++) {
+        const d = draftMap.get(s);
+        const slotEl = document.createElement('div');
+        if (d) {
+          slotEl.className = 'draft-slot occupied';
+          slotEl.innerHTML = `
+            <img src="${d.previewDataUrl}" alt="${d.title}" />
+            <div style="font-weight:800;font-size:0.82rem;margin-bottom:8px;text-align:center;">${d.title}</div>
+            <div class="slot-actions">
+              <button class="slot-btn resume" type="button">Reprendre</button>
+              <button class="slot-btn del" type="button">✕</button>
+            </div>
+          `;
+          slotEl.querySelector('.resume').onclick = () => {
+            openStudioWithDrawing({
+              id: d.drawingId, title: d.title, category: d.category,
+              difficulty: d.difficulty, file: d.lineFile
+            }, s, d.colorDataUrl);
+          };
+          slotEl.querySelector('.del').onclick = async () => {
+            await dbDelete('drafts', s);
+            renderGallery();
+            showToast(`Emplacement ${s} libéré`);
+          };
+        } else {
+          slotEl.className = 'draft-slot';
+          slotEl.innerHTML = `<div class="slot-empty-label">Emplacement ${s} libre<br/><span style="font-weight:600;font-size:0.74rem;">Dessin en cours</span></div>`;
+        }
+        slotsGrid.appendChild(slotEl);
+      }
+
+      const finished = (await dbGetAll('finished')).sort((a, b) => b.timestamp - a.timestamp);
+      document.getElementById('finishedCountLabel').textContent = `${finished.length} œuvre(s) • Illimité`;
+      const finGrid = document.getElementById('finishedGrid');
+      finGrid.innerHTML = '';
+      if (finished.length === 0) {
+        finGrid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:20px;color:var(--text-muted);font-weight:700;font-size:0.86rem;">Tes coloriages terminés apparaîtront ici sans aucune limite d'espace.</div>`;
+        return;
+      }
+      finished.forEach((art) => {
+        const card = document.createElement('div');
+        card.className = 'drawing-card';
+        card.innerHTML = `
+          <div class="card-thumb-wrap"><img src="${art.mergedDataUrl}" alt="${art.title}" /></div>
+          <div class="card-title">${art.title}</div>
+          <div style="display:flex;gap:6px;margin-top:4px;">
+            <button class="slot-btn resume dl-btn" type="button">⬇ PNG HD</button>
+            <button class="slot-btn del rm-btn" type="button">✕</button>
+          </div>
+        `;
+        card.querySelector('.dl-btn').onclick = () => {
+          const a = document.createElement('a');
+          a.href = art.mergedDataUrl;
+          a.download = `${art.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`;
+          a.click();
+        };
+        card.querySelector('.rm-btn').onclick = async () => {
+          await dbDelete('finished', art.id);
+          renderGallery();
+        };
+        finGrid.appendChild(card);
+      });
+    }
+
+    function loadImage(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
+
+    async function openStudioWithDrawing(drawingItem, slotId, savedColorUrl) {
+      currentDrawing = drawingItem;
+      currentDraftSlot = slotId;
+      document.getElementById('studioDrawingSubtitle').textContent = `${drawingItem.category} • Niveau ${drawingItem.difficulty}`;
+      document.getElementById('studioOverlay').classList.add('open');
+
+      const img = await loadImage(drawingItem.file);
+      const isSvg = drawingItem.file.toLowerCase().endsWith('.svg');
+      const maxDim = 1500;
+      const natW = img.naturalWidth || 1400;
+      const natH = img.naturalHeight || 1400;
+      const ratio = Math.min(1.25, maxDim / Math.max(natW, natH));
+      canvasW = Math.round(natW * ratio);
+      canvasH = Math.round(natH * ratio);
+
+      colorCanvas.width = canvasW; colorCanvas.height = canvasH;
+      lineCanvas.width = canvasW; lineCanvas.height = canvasH;
+      const box = document.getElementById('canvasTransformBox');
+      box.style.width = canvasW + 'px';
+      box.style.height = canvasH + 'px';
+
+      colorCtx.fillStyle = '#ffffff';
+      colorCtx.fillRect(0, 0, canvasW, canvasH);
+      if (savedColorUrl) {
+        const savedImg = await loadImage(savedColorUrl);
+        colorCtx.drawImage(savedImg, 0, 0, canvasW, canvasH);
+      }
+
+      lineCtx.clearRect(0, 0, canvasW, canvasH);
+      lineCtx.drawImage(img, 0, 0, canvasW, canvasH);
+      const imgData = lineCtx.getImageData(0, 0, canvasW, canvasH);
+      const d = imgData.data;
+      inkMask = new Uint8Array(canvasW * canvasH);
+
+      for (let i = 0, p = 0; i < d.length; i += 4, p++) {
+        const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+        if (lum < 175) {
+          const alpha = Math.min(255, Math.round((245 - lum) * 1.45));
+          d[i] = 16; d[i + 1] = 12; d[i + 2] = 22; d[i + 3] = alpha;
+          if (lum < 165) inkMask[p] = 1;
+        } else {
+          d[i + 3] = 0;
+        }
+      }
+      const dilated = new Uint8Array(inkMask);
+      for (let y = 1; y < canvasH - 1; y++) {
+        const row = y * canvasW;
+        for (let x = 1; x < canvasW - 1; x++) {
+          if (inkMask[row + x]) {
+            dilated[row + x - 1] = 1; dilated[row + x + 1] = 1;
+            dilated[row - canvasW + x] = 1; dilated[row + canvasW + x] = 1;
+          }
+        }
+      }
+      inkMask = dilated;
+      lineCtx.putImageData(imgData, 0, 0);
+
+      // For true .svg files, display the live vector overlay (infinite sharpness at 1200% zoom!)
+      if (isSvg) {
+        vectorSvgOverlay.src = drawingItem.file;
+        vectorSvgOverlay.style.display = 'block';
+        lineCanvas.style.opacity = '0';
+      } else {
+        vectorSvgOverlay.style.display = 'none';
+        lineCanvas.style.opacity = '1';
+      }
+
+      undoStack = [colorCtx.getImageData(0, 0, canvasW, canvasH)];
+      redoStack = [];
+      updateUndoRedoButtons();
+      fitCanvasToStage();
+    }
+
+    function fitCanvasToStage() {
+      const stage = document.getElementById('canvasStage');
+      const pad = 20;
+      baseFitScale = Math.min((stage.clientWidth - pad * 2) / canvasW, (stage.clientHeight - pad * 2) / canvasH);
+      viewScale = baseFitScale;
+      panX = (stage.clientWidth - canvasW * viewScale) / 2;
+      panY = (stage.clientHeight - canvasH * viewScale) / 2;
+      applyTransform();
+    }
+
+    function applyTransform() {
+      const box = document.getElementById('canvasTransformBox');
+      box.style.transform = `translate(${panX}px, ${panY}px) scale(${viewScale})`;
+      document.getElementById('btnZoomCycle').textContent = Math.round((viewScale / baseFitScale) * 100) + '%';
+    }
+
+    function computeRegionMask(startX, startY) {
+      const sx = Math.floor(startX), sy = Math.floor(startY);
+      if (sx < 0 || sy < 0 || sx >= canvasW || sy >= canvasH) return null;
+      const startIdx = sy * canvasW + sx;
+      if (inkMask[startIdx] === 1) return null;
+
+      const mask = new Uint8Array(canvasW * canvasH);
+      const queue = new Int32Array(canvasW * canvasH);
+      let head = 0, tail = 0;
+      mask[startIdx] = 1;
+      queue[tail++] = startIdx;
+
+      while (head < tail) {
+        const idx = queue[head++];
+        const x = idx % canvasW;
+        const y = (idx - x) / canvasW;
+        if (x > 0) { const n = idx - 1; if (!mask[n] && !inkMask[n]) { mask[n] = 1; queue[tail++] = n; } }
+        if (x < canvasW - 1) { const n = idx + 1; if (!mask[n] && !inkMask[n]) { mask[n] = 1; queue[tail++] = n; } }
+        if (y > 0) { const n = idx - canvasW; if (!mask[n] && !inkMask[n]) { mask[n] = 1; queue[tail++] = n; } }
+        if (y < canvasH - 1) { const n = idx + canvasW; if (!mask[n] && !inkMask[n]) { mask[n] = 1; queue[tail++] = n; } }
+      }
+      return mask;
+    }
+
+    const strokeBuffer = document.createElement('canvas');
+    const strokeCtx = strokeBuffer.getContext('2d', { willReadFrequently: true });
+    let preStrokeSnapshot = null;
+
+    function hexToRgb(hex) {
+      const num = parseInt(hex.replace('#', ''), 16);
+      return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+    }
+
+    function stampDab(ctx, x, y, prevX, prevY) {
+      const vId = activeVariant.id;
+      const r = brushSize * (1 / Math.max(0.5, viewScale / baseFitScale * 0.65));
+      const [cr, cg, cb] = hexToRgb(activeColor);
+
+      if (vId === 'gomme') {
+        ctx.save(); ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        return;
+      }
+      if (vId === 'estompe_seche' || vId === 'pinceau_humide') {
+        const sr = Math.max(4, Math.min(28, Math.round(r)));
+        const sx = Math.max(0, Math.min(canvasW - sr * 2, Math.round(x - sr)));
+        const sy = Math.max(0, Math.min(canvasH - sr * 2, Math.round(y - sr)));
+        const patch = colorCtx.getImageData(sx, sy, sr * 2, sr * 2).data;
+        let ar = 0, ag = 0, ab = 0, count = 0;
+        for (let i = 0; i < patch.length; i += 16) { ar += patch[i]; ag += patch[i + 1]; ab += patch[i + 2]; count++; }
+        if (count > 0) {
+          ar = Math.round(ar / count); ag = Math.round(ag / count); ab = Math.round(ab / count);
+          const grad = colorCtx.createRadialGradient(x, y, 0, x, y, r * 1.2);
+          const alpha = vId === 'pinceau_humide' ? 0.36 : 0.22;
+          grad.addColorStop(0, `rgba(${ar},${ag},${ab},${alpha})`);
+          grad.addColorStop(1, `rgba(${ar},${ag},${ab},0)`);
+          colorCtx.fillStyle = grad;
+          colorCtx.beginPath(); colorCtx.arc(x, y, r * 1.2, 0, Math.PI * 2); colorCtx.fill();
+        }
+        return;
+      }
+
+      ctx.save();
+      if (vId === 'crayon_sec' || vId === 'pastel_sec') {
+        const dots = vId === 'pastel_sec' ? 28 : 18;
+        const spread = vId === 'pastel_sec' ? r * 1.15 : r * 0.85;
+        ctx.fillStyle = `rgba(${cr},${cg},${cb},0.42)`;
+        for (let i = 0; i < dots; i++) {
+          const a = Math.random() * Math.PI * 2, d = Math.sqrt(Math.random()) * spread;
+          const grain = vId === 'pastel_sec' ? 2.2 : 1.4;
+          ctx.fillRect(x + Math.cos(a) * d, y + Math.sin(a) * d, grain, grain);
+        }
+      } else if (vId === 'crayon_gras') {
+        ctx.fillStyle = `rgba(${cr},${cg},${cb},0.88)`;
+        ctx.beginPath(); ctx.arc(x, y, r * 0.85, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = `rgba(${cr},${cg},${cb},0.45)`;
+        for (let i = 0; i < 12; i++) {
+          const a = Math.random() * Math.PI * 2;
+          ctx.fillRect(x + Math.cos(a) * r, y + Math.sin(a) * r, 2.2, 2.2);
+        }
+      } else if (vId === 'aquarelle') {
+        const g = ctx.createRadialGradient(x, y, r * 0.1, x, y, r * 1.35);
+        g.addColorStop(0, `rgba(${cr},${cg},${cb},0.22)`);
+        g.addColorStop(0.75, `rgba(${cr},${cg},${cb},0.14)`);
+        g.addColorStop(1, `rgba(${cr},${cg},${cb},0)`);
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(x, y, r * 1.35, 0, Math.PI * 2); ctx.fill();
+      } else if (vId === 'pinceau_plat') {
+        const angle = Math.atan2(y - prevY, x - prevX) || 0;
+        ctx.translate(x, y); ctx.rotate(angle);
+        ctx.fillStyle = `rgba(${cr},${cg},${cb},0.85)`;
+        ctx.fillRect(-r * 0.35, -r, r * 0.7, r * 2);
+      } else if (vId === 'eponge_marine') {
+        for (let i = 0; i < 16; i++) {
+          const a = Math.random() * Math.PI * 2, d = Math.random() * r * 1.3;
+          const pr = (0.15 + Math.random() * 0.28) * r;
+          ctx.fillStyle = `rgba(${cr},${cg},${cb},${0.25 + Math.random() * 0.35})`;
+          ctx.beginPath(); ctx.arc(x + Math.cos(a) * d, y + Math.sin(a) * d, pr, 0, Math.PI * 2); ctx.fill();
+        }
+      } else if (vId === 'aerographe' || vId === 'eponge_tampon' || vId === 'blush_poudre') {
+        const mult = vId === 'blush_poudre' ? 1.65 : 1.3;
+        const alpha = vId === 'blush_poudre' ? 0.12 : 0.22;
+        const g = ctx.createRadialGradient(x, y, 0, x, y, r * mult);
+        g.addColorStop(0, `rgba(${cr},${cg},${cb},${alpha})`);
+        g.addColorStop(1, `rgba(${cr},${cg},${cb},0)`);
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(x, y, r * mult, 0, Math.PI * 2); ctx.fill();
+      } else if (vId === 'highlighter' || vId === 'gloss_brillant') {
+        const g = ctx.createRadialGradient(x, y, 0, x, y, r * 1.2);
+        g.addColorStop(0, `rgba(255,255,255,${vId === 'gloss_brillant' ? 0.85 : 0.55})`);
+        g.addColorStop(0.45, `rgba(${cr},${cg},${cb},0.45)`);
+        g.addColorStop(1, `rgba(${cr},${cg},${cb},0)`);
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(x, y, r * 1.2, 0, Math.PI * 2); ctx.fill();
+      } else if (vId === 'paillettes_fines') {
+        const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, `rgba(${cr},${cg},${cb},0.22)`);
+        g.addColorStop(1, `rgba(${cr},${cg},${cb},0)`);
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+        for (let i = 0; i < 11; i++) {
+          const a = Math.random() * Math.PI * 2, d = Math.random() * r * 1.15;
+          const sr = 1 + Math.random() * 2.3;
+          ctx.fillStyle = Math.random() > 0.38 ? `rgb(${cr},${cg},${cb})` : '#ffffff';
+          ctx.beginPath(); ctx.arc(x + Math.cos(a) * d, y + Math.sin(a) * d, sr, 0, Math.PI * 2); ctx.fill();
+        }
+      } else {
+        ctx.fillStyle = `rgb(${cr},${cg},${cb})`;
+        ctx.beginPath(); ctx.arc(x, y, r * 0.75, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function applyStrokeWithMask(minX, minY, maxX, maxY) {
+      const x0 = Math.max(0, Math.floor(minX)), y0 = Math.max(0, Math.floor(minY));
+      const x1 = Math.min(canvasW, Math.ceil(maxX)), y1 = Math.min(canvasH, Math.ceil(maxY));
+      const w = x1 - x0, h = y1 - y0;
+      if (w <= 0 || h <= 0) return;
+
+      const sData = strokeCtx.getImageData(x0, y0, w, h).data;
+      const basePatch = colorCtx.createImageData(w, h);
+      const bData = basePatch.data;
+      const snap = preStrokeSnapshot.data;
+
+      for (let py = 0; py < h; py++) {
+        const gy = y0 + py;
+        for (let px = 0; px < w; px++) {
+          const gx = x0 + px;
+          const gIdx = gy * canvasW + gx;
+          const g4 = gIdx * 4, l4 = (py * w + px) * 4;
+          if (regionLockEnabled && activeRegionMask && !activeRegionMask[gIdx]) {
+            bData[l4] = snap[g4]; bData[l4 + 1] = snap[g4 + 1]; bData[l4 + 2] = snap[g4 + 2]; bData[l4 + 3] = 255;
+            continue;
+          }
+          const sa = (sData[l4 + 3] / 255) * brushOpacity;
+          if (sa <= 0.002) {
+            bData[l4] = snap[g4]; bData[l4 + 1] = snap[g4 + 1]; bData[l4 + 2] = snap[g4 + 2]; bData[l4 + 3] = 255;
+          } else {
+            bData[l4] = Math.round(sData[l4] * sa + snap[g4] * (1 - sa));
+            bData[l4 + 1] = Math.round(sData[l4 + 1] * sa + snap[g4] * (1 - sa));
+            bData[l4 + 2] = Math.round(sData[l4 + 2] * sa + snap[g4] * (1 - sa));
+            bData[l4 + 3] = 255;
+          }
+        }
+      }
+      colorCtx.putImageData(basePatch, x0, y0);
+    }
+
+    const activePointers = new Map();
+    let isDrawingStroke = false, lastPt = null;
+    let pinchStartDist = 0, pinchStartScale = 1, pinchStartMid = null, pinchStartPan = null;
+
+    function clientToCanvas(clientX, clientY) {
+      const stageRect = document.getElementById('canvasStage').getBoundingClientRect();
+      return { x: (clientX - stageRect.left - panX) / viewScale, y: (clientY - stageRect.top - panY) / viewScale };
+    }
+
+    const stageEl = document.getElementById('canvasStage');
+    stageEl.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('#btnPanToggle')) return;
+      stageEl.setPointerCapture(e.pointerId);
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (activePointers.size === 2) {
+        if (isDrawingStroke && preStrokeSnapshot) { colorCtx.putImageData(preStrokeSnapshot, 0, 0); isDrawingStroke = false; }
+        const pts = [...activePointers.values()];
+        pinchStartDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        pinchStartScale = viewScale;
+        pinchStartMid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+        pinchStartPan = { x: panX, y: panY };
+        return;
+      }
+      if (panModeEnabled) { lastPt = { x: e.clientX, y: e.clientY }; return; }
+
+      const pt = clientToCanvas(e.clientX, e.clientY);
+      if (pt.x < 0 || pt.y < 0 || pt.x >= canvasW || pt.y >= canvasH) return;
+
+      if (activeVariant.id === 'pipette') {
+        const px = colorCtx.getImageData(Math.floor(pt.x), Math.floor(pt.y), 1, 1).data;
+        const hex = '#' + [px[0], px[1], px[2]].map((v) => v.toString(16).padStart(2, '0')).join('');
+        activeColor = hex;
+        document.getElementById('customColorPicker').value = hex;
+        renderColorRoulette();
+        showToast(`Couleur prélevée : ${hex.toUpperCase()}`);
+        return;
+      }
+
+      isDrawingStroke = true;
+      lastPt = pt;
+      activeRegionMask = regionLockEnabled ? computeRegionMask(pt.x, pt.y) : null;
+
+      if (activeVariant.id !== 'estompe_seche' && activeVariant.id !== 'pinceau_humide') {
+        strokeBuffer.width = canvasW; strokeBuffer.height = canvasH;
+        strokeCtx.clearRect(0, 0, canvasW, canvasH);
+        preStrokeSnapshot = colorCtx.getImageData(0, 0, canvasW, canvasH);
+        stampDab(strokeCtx, pt.x, pt.y, pt.x, pt.y);
+        const pad = brushSize * 3;
+        applyStrokeWithMask(pt.x - pad, pt.y - pad, pt.x + pad, pt.y + pad);
+      } else {
+        stampDab(colorCtx, pt.x, pt.y, pt.x, pt.y);
+      }
+    });
+
+    stageEl.addEventListener('pointermove', (e) => {
+      if (!activePointers.has(e.pointerId)) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (activePointers.size === 2) {
+        const pts = [...activePointers.values()];
+        const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        const mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+        const newScale = Math.max(baseFitScale * 0.8, Math.min(baseFitScale * 12, pinchStartScale * (dist / Math.max(10, pinchStartDist))));
+        const rect = stageEl.getBoundingClientRect();
+        panX = mid.x - rect.left - (((pinchStartMid.x - rect.left) - pinchStartPan.x) / pinchStartScale) * newScale;
+        panY = mid.y - rect.top - (((pinchStartMid.y - rect.top) - pinchStartPan.y) / pinchStartScale) * newScale;
+        viewScale = newScale;
+        applyTransform();
+        return;
+      }
+      if (panModeEnabled && lastPt) {
+        panX += e.clientX - lastPt.x; panY += e.clientY - lastPt.y;
+        lastPt = { x: e.clientX, y: e.clientY }; applyTransform(); return;
+      }
+      if (!isDrawingStroke || !lastPt) return;
+
+      const pt = clientToCanvas(e.clientX, e.clientY);
+      const dist = Math.hypot(pt.x - lastPt.x, pt.y - lastPt.y);
+      const steps = Math.ceil(dist / Math.max(1.5, brushSize * 0.22));
+      let minX = Math.min(pt.x, lastPt.x), minY = Math.min(pt.y, lastPt.y);
+      let maxX = Math.max(pt.x, lastPt.x), maxY = Math.max(pt.y, lastPt.y);
+
+      for (let i = 1; i <= steps; i++) {
+        const t = i / steps;
+        const ix = lastPt.x + (pt.x - lastPt.x) * t, iy = lastPt.y + (pt.y - lastPt.y) * t;
+        if (activeVariant.id !== 'estompe_seche' && activeVariant.id !== 'pinceau_humide') stampDab(strokeCtx, ix, iy, lastPt.x, lastPt.y);
+        else stampDab(colorCtx, ix, iy, lastPt.x, lastPt.y);
+      }
+      if (activeVariant.id !== 'estompe_seche' && activeVariant.id !== 'pinceau_humide') {
+        const pad = brushSize * 3.2;
+        applyStrokeWithMask(minX - pad, minY - pad, maxX + pad, maxY + pad);
+      }
+      lastPt = pt;
+    });
+
+    async function endPointer(e) {
+      activePointers.delete(e.pointerId);
+      if (isDrawingStroke) {
+        isDrawingStroke = false; preStrokeSnapshot = null; activeRegionMask = null;
+        undoStack.push(colorCtx.getImageData(0, 0, canvasW, canvasH));
+        if (undoStack.length > MAX_UNDO) undoStack.shift();
+        redoStack = []; updateUndoRedoButtons(); autoSaveDraft();
+      }
+      if (activePointers.size === 0) lastPt = null;
+    }
+    stageEl.addEventListener('pointerup', endPointer);
+    stageEl.addEventListener('pointercancel', endPointer);
+
+    stageEl.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const newScale = Math.max(baseFitScale * 0.8, Math.min(baseFitScale * 12, viewScale * (e.deltaY < 0 ? 1.15 : 0.87)));
+      const rect = stageEl.getBoundingClientRect();
+      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+      panX = mx - ((mx - panX) / viewScale) * newScale;
+      panY = my - ((my - panY) / viewScale) * newScale;
+      viewScale = newScale; applyTransform();
+    }, { passive: false });
+
+    function updateUndoRedoButtons() {
+      document.getElementById('btnUndo').disabled = undoStack.length <= 1;
+      document.getElementById('btnRedo').disabled = redoStack.length === 0;
+    }
+    document.getElementById('btnUndo').onclick = () => {
+      if (undoStack.length <= 1) return;
+      redoStack.push(undoStack.pop());
+      colorCtx.putImageData(undoStack[undoStack.length - 1], 0, 0);
+      updateUndoRedoButtons(); autoSaveDraft();
+    };
+    document.getElementById('btnRedo').onclick = () => {
+      if (!redoStack.length) return;
+      const next = redoStack.pop(); undoStack.push(next);
+      colorCtx.putImageData(next, 0, 0);
+      updateUndoRedoButtons(); autoSaveDraft();
+    };
+    document.getElementById('btnZoomCycle').onclick = () => {
+      const levels = [1, 1.5, 2.5, 4, 8, 12];
+      const nextRatio = levels.find((l) => l > (viewScale / baseFitScale) + 0.1) || 1;
+      if (nextRatio === 1) { fitCanvasToStage(); return; }
+      const cx = stageEl.clientWidth / 2, cy = stageEl.clientHeight / 2;
+      const newScale = baseFitScale * nextRatio;
+      panX = cx - ((cx - panX) / viewScale) * newScale;
+      panY = cy - ((cy - panY) / viewScale) * newScale;
+      viewScale = newScale; applyTransform();
+    };
+    document.getElementById('btnPanToggle').onclick = () => {
+      panModeEnabled = !panModeEnabled;
+      document.getElementById('btnPanToggle').classList.toggle('active', panModeEnabled);
+    };
+    document.getElementById('btnRegionLock').onclick = () => {
+      regionLockEnabled = !regionLockEnabled;
+      document.getElementById('btnRegionLock').classList.toggle('active', regionLockEnabled);
+      showToast(regionLockEnabled ? 'Mode Ne pas déborder activé' : 'Coloriage libre activé');
+    };
+
+    function getMergedDataUrl(scaleDown = 1) {
+      const out = document.createElement('canvas');
+      out.width = Math.round(canvasW * scaleDown); out.height = Math.round(canvasH * scaleDown);
+      const octx = out.getContext('2d');
+      octx.drawImage(colorCanvas, 0, 0, out.width, out.height);
+      octx.drawImage(lineCanvas, 0, 0, out.width, out.height);
+      return out.toDataURL('image/png');
+    }
+
+    async function autoSaveDraft() {
+      if (!currentDrawing || !currentDraftSlot) return;
+      await dbPut('drafts', {
+        slotId: currentDraftSlot, drawingId: currentDrawing.id, title: currentDrawing.title,
+        category: currentDrawing.category, difficulty: currentDrawing.difficulty,
+        lineFile: currentDrawing.file, colorDataUrl: colorCanvas.toDataURL('image/png'),
+        previewDataUrl: getMergedDataUrl(0.35), timestamp: Date.now()
+      });
+    }
+
+    document.getElementById('btnStudioBack').onclick = async () => {
+      await autoSaveDraft();
+      document.getElementById('studioOverlay').classList.remove('open');
+      showToast(`Sauvegardé dans l'emplacement ${currentDraftSlot}/3`);
+      renderGallery();
+    };
+
+    document.getElementById('btnFinishArtwork').onclick = async () => {
+      await dbPut('finished', { id: 'fin_' + Date.now(), title: currentDrawing.title, mergedDataUrl: getMergedDataUrl(1), timestamp: Date.now() });
+      if (currentDraftSlot) await dbDelete('drafts', currentDraftSlot);
+      document.getElementById('studioOverlay').classList.remove('open');
+      switchTab('viewGallery');
+      showToast('✨ Œuvre enregistrée dans tes œuvres terminées !');
+    };
+
+    function renderColorRoulette() {
+      document.getElementById('activePaletteName').textContent = activeColorFamily.name;
+      const wrap = document.getElementById('colorRoulette');
+      wrap.innerHTML = '';
+      activeColorFamily.colors.forEach((hex) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'swatch-btn' + (activeColor.toLowerCase() === hex.toLowerCase() ? ' active' : '') + (activeColorFamily.shimmer ? ' shimmer' : '');
+        b.style.background = hex;
+        b.onclick = () => { activeColor = hex; renderColorRoulette(); };
+        wrap.appendChild(b);
+      });
+    }
+
+    function renderPaletteSheet() {
+      const list = document.getElementById('familiesSheetList');
+      list.innerHTML = '';
+      COLOR_FAMILIES.forEach((fam) => {
+        const row = document.createElement('div');
+        row.className = 'family-row-card' + (fam.id === activeColorFamily.id ? ' selected' : '');
+        row.innerHTML = `
+          <div class="family-row-title">
+            <span>${fam.name}</span>
+            ${fam.id === activeColorFamily.id ? '<span style="color:#ec1e79;">✓ Alignée</span>' : ''}
+          </div>
+          <div class="family-row-swatches">${fam.colors.map((c) => `<span class="mini-swatch" style="background:${c}"></span>`).join('')}</div>
+        `;
+        row.onclick = () => {
+          activeColorFamily = fam; activeColor = fam.colors[0];
+          renderColorRoulette(); renderPaletteSheet();
+          document.getElementById('paletteSheetBackdrop').classList.remove('open');
+        };
+        list.appendChild(row);
+      });
+    }
+
+    const grabber = document.getElementById('drawerGrabber');
+    let grabStartY = null;
+    grabber.addEventListener('pointerdown', (e) => { grabStartY = e.clientY; });
+    grabber.addEventListener('pointerup', (e) => {
+      if (grabStartY !== null && grabStartY - e.clientY > 18) { renderPaletteSheet(); document.getElementById('paletteSheetBackdrop').classList.add('open'); }
+      grabStartY = null;
+    });
+    grabber.onclick = () => { renderPaletteSheet(); document.getElementById('paletteSheetBackdrop').classList.add('open'); };
+    document.getElementById('closePaletteSheet').onclick = () => document.getElementById('paletteSheetBackdrop').classList.remove('open');
+    document.getElementById('paletteSheetBackdrop').onclick = (e) => { if (e.target.id === 'paletteSheetBackdrop') e.currentTarget.classList.remove('open'); };
+    document.getElementById('customColorPicker').addEventListener('input', (e) => { activeColor = e.target.value; renderColorRoulette(); });
+
+    function renderToolDock() {
+      const famRow = document.getElementById('toolFamiliesRow');
+      famRow.innerHTML = '';
+      TOOL_FAMILIES.forEach((fam) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'family-tab' + (fam.id === activeToolFamily.id ? ' active' : '');
+        b.innerHTML = `<span class="ico">${fam.icon}</span><span>${fam.label}</span>`;
+        b.onclick = () => {
+          activeToolFamily = fam; activeVariant = fam.variants[0]; syncSlidersToVariant();
+          if (fam.id === 'maquillage') { activeColorFamily = COLOR_FAMILIES.find((c) => c.id === 'maquillage') || activeColorFamily; renderColorRoulette(); }
+          renderToolDock();
+        };
+        famRow.appendChild(b);
+      });
+
+      const varRow = document.getElementById('toolVariantsRow');
+      varRow.innerHTML = '';
+      activeToolFamily.variants.forEach((v) => {
+        const p = document.createElement('button');
+        p.type = 'button';
+        p.className = 'variant-pill' + (v.id === activeVariant.id ? ' active' : '');
+        p.textContent = v.label;
+        p.onclick = () => {
+          activeVariant = v; syncSlidersToVariant();
+          if (v.id === 'paillettes_fines') { activeColorFamily = COLOR_FAMILIES.find((c) => c.id === 'paillettes') || activeColorFamily; renderColorRoulette(); }
+          renderToolDock();
+        };
+        varRow.appendChild(p);
+      });
+    }
+
+    function syncSlidersToVariant() {
+      brushSize = activeVariant.size; brushOpacity = activeVariant.opacity / 100;
+      document.getElementById('sizeSlider').value = brushSize;
+      document.getElementById('opacitySlider').value = activeVariant.opacity;
+    }
+    document.getElementById('sizeSlider').oninput = (e) => { brushSize = Number(e.target.value); };
+    document.getElementById('opacitySlider').oninput = (e) => { brushOpacity = Number(e.target.value) / 100; };
+
+    let rawImportedImage = null;
+    const convCanvas = document.getElementById('converterPreviewCanvas');
+    const convCtx = convCanvas.getContext('2d', { willReadFrequently: true });
+
+    function runLineArtExtraction() {
+      if (!rawImportedImage) return;
+      const r = Math.min(1, 1200 / Math.max(rawImportedImage.width, rawImportedImage.height));
+      const w = Math.round(rawImportedImage.width * r), h = Math.round(rawImportedImage.height * r);
+      convCanvas.width = w; convCanvas.height = h;
+      convCtx.drawImage(rawImportedImage, 0, 0, w, h);
+      const d = convCtx.getImageData(0, 0, w, h).data;
+      const gray = new Float32Array(w * h);
+      for (let i = 0, p = 0; i < d.length; i += 4, p++) gray[p] = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+
+      const rad = 6, sens = Number(document.getElementById('thresholdSlider').value);
+      const out = convCtx.createImageData(w, h), od = out.data;
+      for (let y = 0; y < h; y++) {
+        const y0 = Math.max(0, y - rad), y1 = Math.min(h - 1, y + rad), ym = (y0 + y1) >> 1;
+        for (let x = 0; x < w; x++) {
+          const x0 = Math.max(0, x - rad), x1 = Math.min(w - 1, x + rad), xm = (x0 + x1) >> 1;
+          const avg = (gray[y0*w+x0]+gray[y0*w+xm]+gray[y0*w+x1]+gray[ym*w+x0]+gray[ym*w+xm]+gray[ym*w+x1]+gray[y1*w+x0]+gray[y1*w+xm]+gray[y1*w+x1])/9;
+          const val = ((avg - gray[y * w + x]) > (48 - sens) || gray[y * w + x] < 42) ? 0 : 255;
+          const idx = (y * w + x) * 4;
+          od[idx] = val; od[idx + 1] = val; od[idx + 2] = val; od[idx + 3] = 255;
+        }
+      }
+      convCtx.putImageData(out, 0, 0);
+    }
+
+    document.getElementById('openImportBtn').onclick = () => document.getElementById('hiddenFileInput').click();
+    document.getElementById('hiddenFileInput').onchange = (e) => {
+      const file = e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          rawImportedImage = img;
+          document.getElementById('importDrawingTitle').value = file.name.replace(/\.[^.]+$/, '');
+          runLineArtExtraction();
+          document.getElementById('converterModal').classList.add('open');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file); e.target.value = '';
+    };
+    document.getElementById('thresholdSlider').oninput = runLineArtExtraction;
+    document.getElementById('cancelConvertBtn').onclick = () => document.getElementById('converterModal').classList.remove('open');
+
+    async function buildImportedItem(saveToCat) {
+      const title = document.getElementById('importDrawingTitle').value.trim() || 'Dessin importé';
+      const item = { id: 'import_' + Date.now(), title, category: 'Portraits', difficulty: 'Moyen', file: convCanvas.toDataURL('image/png'), tags: ['import'] };
+      if (saveToCat) { await dbPut('customDrawings', item); catalogueItems.unshift(item); renderCatalogue(); }
+      document.getElementById('converterModal').classList.remove('open');
+      return item;
+    }
+    document.getElementById('saveCatalogueConvertBtn').onclick = async () => { await buildImportedItem(true); showToast('Dessin ajouté au catalogue !'); };
+    document.getElementById('colorNowConvertBtn').onclick = async () => { const item = await buildImportedItem(true); requestOpenDrawing(item); };
+
+    function switchTab(targetId) {
+      document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === targetId));
+      document.querySelectorAll('.nav-tab').forEach((b) => b.classList.toggle('active', b.dataset.target === targetId));
+      if (targetId === 'viewGallery') renderGallery();
+    }
+    document.querySelectorAll('.nav-tab').forEach((btn) => { btn.onclick = () => switchTab(btn.dataset.target); });
+    document.getElementById('searchInput').oninput = (e) => { searchQuery = e.target.value; renderCatalogue(); };
+    document.getElementById('favFilterBtn').onclick = (e) => { onlyFavorites = !onlyFavorites; e.currentTarget.classList.toggle('active', onlyFavorites); renderCatalogue(); };
+    document.querySelectorAll('#difficultyPills .diff-pill').forEach((btn) => {
+      btn.onclick = () => {
+        activeDifficulty = btn.dataset.diff;
+        document.querySelectorAll('#difficultyPills .diff-pill').forEach((b) => b.classList.toggle('active', b === btn));
+        renderCatalogue();
+      };
+    });
+    document.getElementById('cancelReplaceSlotBtn').onclick = () => document.getElementById('replaceSlotModal').classList.remove('open');
+
+    renderCategoryPills();
+    renderColorRoulette();
+    renderToolDock();
+    loadCatalogue();
+  </script>
+</body>
+</html>

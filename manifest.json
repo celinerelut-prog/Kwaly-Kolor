@@ -1,0 +1,8 @@
+{
+  "name": "Coloriages",
+  "short_name": "Coloriages",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#EC1E79",
+  "theme_color": "#EC1E79"
+}
